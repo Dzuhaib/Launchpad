@@ -245,7 +245,7 @@ export async function generateParticipantCard({
       })}
 
       <line x1="72" y1="1262" x2="720" y2="1262" stroke="#112B24" stroke-opacity="0.14" stroke-width="1.5" />
-      ${textToPath(fonts.bold, "www.aivized.com", {
+      ${textToPath(fonts.bold, "launchpad.aivized.com", {
         x: 72,
         y: 1302,
         fontSize: 17,

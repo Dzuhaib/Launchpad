@@ -1,5 +1,8 @@
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { getLaunchpadSiteUrl } from "@/lib/launchpad/site";
+
+export { getLaunchpadSiteUrl };
 
 export interface LaunchpadTokenPayload {
   v: 1;
@@ -83,10 +86,6 @@ export function verifyLaunchpadToken(token: string): LaunchpadTokenPayload | nul
   } catch {
     return null;
   }
-}
-
-export function getLaunchpadSiteUrl() {
-  return (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aivized.com").replace(/\/$/, "");
 }
 
 export function buildVerificationUrl(participantId: string, token: string) {

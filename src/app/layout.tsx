@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "@/index.css";
+import { getLaunchpadSiteUrl } from "@/lib/launchpad/site";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -14,7 +15,7 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aivized.com").replace(/\/$/, "");
+const siteUrl = getLaunchpadSiteUrl();
 
 export const viewport: Viewport = {
   width: "device-width",

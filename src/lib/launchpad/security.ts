@@ -10,6 +10,7 @@ export function isSameOrigin(req: Request): boolean {
     const originHost = new URL(origin).host;
     const allowed = new Set([
       req.headers.get("host") || "",
+      "launchpad.aivized.com",
       "www.aivized.com",
       "aivized.com",
       "localhost:3000",

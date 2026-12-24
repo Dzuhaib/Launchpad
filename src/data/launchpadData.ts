@@ -4,7 +4,7 @@ export const LAUNCHPAD = {
   year: "2027",
   tagline: "From Learning AI to Building Real Businesses.",
   cardTagline: "Learn. Build. Validate.",
-  url: "https://www.aivized.com",
+  url: "https://launchpad.aivized.com",
   adminEmail: "aivized.com@gmail.com",
   participantPrefix: "AVZ-LP27",
 } as const;
