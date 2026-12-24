@@ -14,7 +14,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 const inputClass =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-shadow placeholder:text-muted-foreground/65 focus:border-primary focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-destructive";
+  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive";
 const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
 
 const REGISTRATION_TYPES = [
@@ -233,11 +233,13 @@ export function RegistrationForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[1.75rem] border border-border/70 bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7"
+      className="rounded-xl border border-border/80 bg-card p-5 text-foreground sm:p-7"
     >
       <div className="mb-6">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">Free registration</p>
-        <h3 className="mt-2 text-2xl font-semibold text-foreground">Claim your participant card</h3>
+        <h3 className="mt-2 font-sans text-xl font-semibold tracking-[-0.02em] text-foreground">
+          Claim your participant card
+        </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           Fill in your details. Your card is generated instantly and emailed to you.
         </p>
@@ -247,7 +249,7 @@ export function RegistrationForm() {
         <div
           id="launchpad-registration-error"
           role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5 text-sm text-destructive"
+          className="mb-5 flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3.5 text-sm text-destructive"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
@@ -259,17 +261,17 @@ export function RegistrationForm() {
           <legend className="mb-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-foreground/60">
             Registering as
           </legend>
-          <div className="grid grid-cols-2 gap-2 rounded-2xl border border-border/70 bg-muted/30 p-1.5">
+          <div className="grid grid-cols-2 gap-2 rounded-lg border border-border/80 p-1">
             {REGISTRATION_TYPES.map((option) => {
               const Icon = option.icon;
               const active = registrationType === option.value;
               return (
                 <label
                   key={option.value}
-                  className={`relative flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all focus-within:ring-2 focus-within:ring-primary/25 ${
+                  className={`relative flex cursor-pointer items-center gap-3 rounded-md border px-3 py-2.5 text-left transition-colors focus-within:ring-2 focus-within:ring-foreground/10 ${
                     active
-                      ? "border-primary/40 bg-card shadow-[var(--shadow-card)]"
-                      : "border-transparent text-muted-foreground hover:bg-card/60"
+                      ? "border-foreground/30 bg-background"
+                      : "border-transparent text-muted-foreground hover:text-foreground"
                   }`}
                 >
                   <input
@@ -281,8 +283,8 @@ export function RegistrationForm() {
                     className="sr-only"
                   />
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                      active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${
+                      active ? "bg-foreground text-background" : "border border-border text-muted-foreground"
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -308,9 +310,9 @@ export function RegistrationForm() {
         </fieldset>
 
         {isTeam ? (
-          <div className="rounded-2xl border border-primary/15 bg-primary/[0.04] p-4 sm:p-5">
+          <div className="rounded-lg border border-border/80 p-4 sm:p-5">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border text-foreground">
                 <Users className="h-4 w-4" aria-hidden="true" />
               </span>
               <div className="min-w-0">
@@ -378,7 +380,7 @@ export function RegistrationForm() {
                         type="button"
                         onClick={() => removeTeamMember(index)}
                         aria-label={`Remove teammate ${index + 1}`}
-                        className="mt-0.5 flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
+                        className="mt-0.5 flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -659,7 +661,7 @@ export function RegistrationForm() {
                   <div className="min-w-0 flex-1">
                     <label
                       htmlFor="profilePhoto"
-                      className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-border surface-warm px-3.5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground"
+                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border bg-background px-3.5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
                     >
                       <Upload className="h-4 w-4 shrink-0 text-primary" />
                       <span className="truncate">{photoName || "Choose a photo"}</span>

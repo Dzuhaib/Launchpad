@@ -112,13 +112,13 @@ function buildSponsorHtml(enquiry: SponsorshipEnquiry, receivedAt: Date) {
             </div>
             <p style="margin:0 0 16px;font-size:16px;line-height:1.65">AIVIZED AI Launchpad is designed to help students and developers move beyond learning and start building real-world AI products. Sponsors help make that possible.</p>
             <p style="margin:22px 0 24px">
-              <a href="${siteUrl}/launchpad" style="display:inline-block;padding:14px 24px;background:#BE5A38;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;border-radius:10px">Explore the Launchpad</a>
+              <a href="${siteUrl}/" style="display:inline-block;padding:14px 24px;background:#BE5A38;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;border-radius:10px">Explore the Launchpad</a>
             </p>
             <p style="margin:0 0 8px;font-size:16px;line-height:1.65">If you have any questions in the meantime, simply reply to this email or contact <a href="mailto:${escapeHtml(adminEmail)}" style="color:#9A5538">${escapeHtml(adminEmail)}</a>.</p>
             <p style="margin:0 0 28px;font-size:16px;line-height:1.65"><strong>AIVIZED Team</strong></p>
           </div>
           <div style="padding:22px 34px;background:#FAF7F2;border-top:1px solid #E6DDD0">
-            <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#58685F">Learn. Build. Validate. — <a href="${siteUrl}/launchpad" style="color:#9A5538">${siteUrl.replace(/^https?:\/\//, "")}/launchpad</a></p>
+            <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#58685F">Learn. Build. Validate. — <a href="${siteUrl}/" style="color:#9A5538">${siteUrl.replace(/^https?:\/\//, "")}</a></p>
             <p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:#6E7B74">AIVIZED AI Launchpad 2027 is an independent AIVIZED community initiative and is not an official GIAIC program.</p>
           </div>
         </div>

@@ -57,13 +57,14 @@ export function ShareLinks({ verificationUrl, shareUrl }: ShareLinksProps) {
     return () => window.clearTimeout(timer);
   }, [copied, copyError]);
 
-  const launchpadUrl = shareUrl || `${new URL(verificationUrl).origin}/launchpad`;
+  const launchpadUrl = shareUrl || `${new URL(verificationUrl).origin}/`;
+  const ogImageUrl = `${new URL(launchpadUrl).origin}/launchpad-og.png`;
   const shareText = `I'm registered for ${LAUNCHPAD.name} — ${LAUNCHPAD.tagline} Join the Launchpad:`;
   const encodedUrl = encodeURIComponent(verificationUrl);
   const encodedText = encodeURIComponent(shareText);
   const combined = encodeURIComponent(`${shareText} ${verificationUrl}`);
 
-  const markdown = `[![${LAUNCHPAD.name}](${launchpadUrl.replace(/\/launchpad$/, "")}/launchpad-og.png)](${verificationUrl})
+  const markdown = `[![${LAUNCHPAD.name}](${ogImageUrl})](${verificationUrl})
 
 I'm registered for **${LAUNCHPAD.name}** — ${LAUNCHPAD.tagline} [View my verified participant pass](${verificationUrl})`;
 

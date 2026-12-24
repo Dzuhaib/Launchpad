@@ -50,15 +50,11 @@ export default async function Page({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-      <main id="main-content" className="relative overflow-hidden surface-warm pt-32 pb-20 md:pt-40 md:pb-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,hsl(var(--primary)/0.08),transparent_60%)]"
-        />
-        <div className="container-narrow relative z-10">
+      <main id="main-content" className="bg-background pt-32 pb-20 md:pt-40 md:pb-24">
+        <div className="container-narrow">
           <div className="mx-auto max-w-3xl">
             <Link
-              href="/launchpad"
+              href="/"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -174,16 +170,16 @@ export default async function Page({
                 <div className="mt-6 rounded-2xl border border-border/70 bg-card p-5 shadow-[var(--shadow-card)] sm:p-6">
                   <ShareLinks
                     verificationUrl={shareVerificationUrl}
-                    shareUrl={`${getLaunchpadSiteUrl()}/launchpad`}
+                    shareUrl={`${getLaunchpadSiteUrl()}/`}
                   />
                 </div>
 
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <Link href="/launchpad#register" className="btn-primary px-6 py-3.5 text-sm">
+                  <Link href="/#register" className="btn-primary px-6 py-3.5 text-sm">
                     Register for AI Launchpad 2027
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href="/launchpad" className="btn-secondary bg-card px-6 py-3.5 text-sm">
+                  <Link href="/" className="btn-secondary bg-card px-6 py-3.5 text-sm">
                     Explore the program
                   </Link>
                 </div>
@@ -215,11 +211,11 @@ export default async function Page({
                   </p>
                 </div>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/launchpad#register" className="btn-primary px-6 py-3.5 text-sm">
+                  <Link href="/#register" className="btn-primary px-6 py-3.5 text-sm">
                     Register for AI Launchpad 2027
                     <ArrowRight className="h-4 w-4" />
                   </Link>
-                  <Link href="/launchpad" className="btn-secondary bg-card px-6 py-3.5 text-sm">
+                  <Link href="/" className="btn-secondary bg-card px-6 py-3.5 text-sm">
                     Back to the Launchpad
                   </Link>
                 </div>

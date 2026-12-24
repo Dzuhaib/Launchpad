@@ -18,11 +18,11 @@ export function getLaunchpadMetadata(): Metadata {
   return {
     title: { absolute: TITLE },
     description: DESCRIPTION,
-    alternates: { canonical: `${siteUrl}/launchpad` },
+    alternates: { canonical: `${siteUrl}/` },
     openGraph: {
       title: TITLE,
       description: DESCRIPTION,
-      url: `${siteUrl}/launchpad`,
+      url: `${siteUrl}/`,
       type: "website",
       siteName: "AIVIZED",
       images: [
@@ -112,14 +112,6 @@ export function getLaunchpadSchema() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "BreadcrumbList",
-        "@id": `${siteUrl}/launchpad#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: `${siteUrl}/` },
-          { "@type": "ListItem", position: 2, name: "AI Launchpad 2027", item: `${siteUrl}/launchpad` },
-        ],
-      },
-      {
         "@type": "WebSite",
         "@id": websiteId,
         url: siteUrl,
@@ -129,8 +121,8 @@ export function getLaunchpadSchema() {
       },
       {
         "@type": "WebPage",
-        "@id": `${siteUrl}/launchpad#webpage`,
-        url: `${siteUrl}/launchpad`,
+        "@id": `${siteUrl}/#webpage`,
+        url: `${siteUrl}/`,
         name: TITLE,
         description: DESCRIPTION,
         inLanguage: "en",
@@ -146,8 +138,8 @@ export function getLaunchpadSchema() {
       },
       {
         "@type": "FAQPage",
-        "@id": `${siteUrl}/launchpad#faq`,
-        isPartOf: { "@id": `${siteUrl}/launchpad#webpage` },
+        "@id": `${siteUrl}/#faq`,
+        isPartOf: { "@id": `${siteUrl}/#webpage` },
         mainEntity: FAQS.map((faq) => ({
           "@type": "Question",
           name: faq.question,

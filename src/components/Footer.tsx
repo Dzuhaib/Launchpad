@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ArrowUpRight, Facebook, Instagram, Linkedin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,12 +13,12 @@ const footerColumns = [
   {
     title: "Launchpad",
     links: [
-      { label: "Program", href: "/launchpad#program" },
-      { label: "How it works", href: "/launchpad#process" },
-      { label: "Two-week roadmap", href: "/launchpad#roadmap" },
-      { label: "Rules & conduct", href: "/launchpad#rules" },
-      { label: "FAQ", href: "/launchpad#faq" },
-      { label: "Register free", href: "/launchpad#register" },
+      { label: "Program", href: "/#program" },
+      { label: "How it works", href: "/#process" },
+      { label: "Two-week roadmap", href: "/#roadmap" },
+      { label: "Rules & conduct", href: "/#rules" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Register free", href: "/#register" },
       { label: "Sponsor the Launchpad", href: "/sponsor" },
     ],
   },
@@ -36,85 +33,78 @@ const footerColumns = [
 
 export const Footer = () => {
   return (
-    <motion.footer
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      className="px-4 pb-4 md:px-6 md:pb-6"
-    >
-      <div className="mx-auto max-w-6xl overflow-hidden rounded-[1.5rem] border border-border/60 surface-warm shadow-[var(--shadow-card)]">
-        <div className="px-6 py-12 md:px-10 md:py-14">
-          <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-12">
-            <div className="max-w-sm">
-              <Link href="/launchpad" aria-label="AIVIZED AI Launchpad 2027 home" className="inline-flex items-center">
-                <Image
-                  src="/logo/logo.png"
-                  alt="AIVIZED"
-                  width={600}
-                  height={200}
-                  className="h-11 w-auto"
-                />
-              </Link>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                A free two-week program for students and developers to learn product thinking, build AI prototypes,
-                validate with real users, and launch something people can use.
-              </p>
+    <footer className="border-t border-border/70 bg-background">
+      <div className="container-narrow py-12 md:py-16">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr] lg:gap-12">
+          <div className="max-w-sm">
+            <Link href="/" aria-label="AIVIZED AI Launchpad 2027 home" className="inline-flex items-center">
+              <Image
+                src="/logo/logo.png"
+                alt="AIVIZED"
+                width={600}
+                height={200}
+                className="h-10 w-auto"
+              />
+            </Link>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              A free two-week program for students and developers to learn product thinking, build AI prototypes,
+              validate with real users, and launch something people can use.
+            </p>
 
-              <a
-                href={`mailto:${LAUNCHPAD.adminEmail}`}
-                className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
-              >
-                {LAUNCHPAD.adminEmail}
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+            <a
+              href={`mailto:${LAUNCHPAD.adminEmail}`}
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
+            >
+              {LAUNCHPAD.adminEmail}
+              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </a>
 
-              <div className="mt-5 flex items-center gap-2">
-                {socials.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/70 bg-card text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
-                  >
-                    <Icon className="h-3.5 w-3.5" />
-                  </a>
-                ))}
-              </div>
+            <div className="mt-5 flex items-center gap-2">
+              {socials.map(({ label, href, icon: Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                </a>
+              ))}
             </div>
-
-            {footerColumns.map((column) => (
-              <div key={column.title}>
-                <h3 className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-foreground/70">
-                  {column.title}
-                </h3>
-                <ul className="space-y-2.5">
-                  {column.links.map((link) => (
-                    <li key={link.label}>
-                      <Link
-                        href={link.href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
           </div>
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/50 pt-6 md:flex-row md:items-center">
-            <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} AIVIZED. All rights reserved.
-            </p>
-            <p className="text-xs text-muted-foreground">
-              An independent community initiative · Not an official GIAIC program.
-            </p>
-          </div>
+          {footerColumns.map((column) => (
+            <div key={column.title}>
+              <h3 className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-foreground">
+                {column.title}
+              </h3>
+              <ul className="space-y-2.5">
+                {column.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-6 md:flex-row md:items-center">
+          <p className="text-xs text-muted-foreground">
+            © {new Date().getFullYear()} AIVIZED. All rights reserved.
+          </p>
+          <p className="text-xs text-muted-foreground">
+            An independent community initiative · Not an official GIAIC program.
+          </p>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 };

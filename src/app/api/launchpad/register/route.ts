@@ -271,7 +271,7 @@ export async function POST(req: NextRequest) {
           status: "Registered",
           registeredAt: registeredAt.toISOString(),
           verificationUrl,
-          shareUrl: `${getLaunchpadSiteUrl()}/launchpad`,
+          shareUrl: `${getLaunchpadSiteUrl()}/`,
           fileNameBase: card.fileNameBase,
           cardPngBase64: card.png.toString("base64"),
           cardPdfBase64: card.pdf.toString("base64"),

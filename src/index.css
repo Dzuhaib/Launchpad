@@ -117,7 +117,7 @@
 
   /* ── Buttons ── */
   .btn-primary {
-    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-medium tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary;
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-medium tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
     border-radius: var(--radius);
@@ -126,8 +126,6 @@
 
   .btn-primary:hover {
     background: hsl(16 60% 40%);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-primary);
   }
 
   .btn-secondary {

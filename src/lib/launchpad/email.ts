@@ -74,7 +74,7 @@ function buildParticipantHtml(input: LaunchpadEmailInput) {
             <p style="margin:0 0 28px;font-size:16px;line-height:1.65"><strong>AIVIZED Team</strong></p>
           </div>
           <div style="padding:22px 34px;background:#FAF7F2;border-top:1px solid #E6DDD0">
-            <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#58685F">Learn. Build. Validate. — <a href="${siteUrl}/launchpad" style="color:#9A5538">${siteUrl.replace(/^https?:\/\//, "")}/launchpad</a></p>
+            <p style="margin:0 0 8px;font-size:13px;line-height:1.6;color:#58685F">Learn. Build. Validate. — <a href="${siteUrl}/" style="color:#9A5538">${siteUrl.replace(/^https?:\/\//, "")}</a></p>
             <p style="margin:0 0 8px;font-size:12px;line-height:1.6;color:#6E7B74">AIVIZED AI Launchpad 2027 is an independent AIVIZED community initiative and is not an official GIAIC program.</p>
             <p style="margin:0;font-size:12px;line-height:1.6;color:#6E7B74">Need help with your registration or card? Contact <a href="mailto:${escapeHtml(adminEmail)}" style="color:#9A5538">${escapeHtml(adminEmail)}</a>.</p>
           </div>

@@ -37,18 +37,18 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
   const teamSize = data.teamMembers.length + 1;
 
   return (
-    <div className="rounded-[1.75rem] border border-border/70 bg-card p-5 shadow-[var(--shadow-lift)] sm:p-7">
+    <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent">
+        <span className="inline-flex items-center gap-2 rounded-md border border-accent/30 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-accent">
           <CheckCircle2 className="h-3.5 w-3.5" />
           Registration confirmed
         </span>
-        <span className="rounded-full border border-border/70 surface-warm px-3 py-1.5 font-mono text-xs font-semibold tracking-wide text-foreground">
+        <span className="rounded-md border border-border px-2.5 py-1 font-mono text-xs font-semibold tracking-wide text-foreground">
           {data.participantId}
         </span>
       </div>
 
-      <h3 className="mt-5 text-2xl font-semibold text-foreground md:text-[1.8rem]">
+      <h3 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.02em] text-foreground">
         {isTeam ? "Your team owner card is ready" : "Your participant card is ready"}, {firstName}.
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -69,7 +69,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
       </p>
 
       {isTeam ? (
-        <div className="mt-4 rounded-xl border border-border/70 surface-warm p-3.5 text-xs leading-relaxed text-muted-foreground">
+        <div className="mt-4 rounded-lg border border-border/80 bg-background p-3.5 text-xs leading-relaxed text-muted-foreground">
           <span className="font-semibold uppercase tracking-[0.12em] text-foreground/60">Team members:</span>{" "}
           <span className="text-foreground">{data.fullName} (owner)</span>
           {data.teamMembers.map((member) => (
@@ -78,7 +78,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
         </div>
       ) : null}
 
-      <div className="mt-6 overflow-hidden rounded-2xl border border-border/70 surface-warm shadow-[var(--shadow-card)]">
+      <div className="mt-6 overflow-hidden rounded-lg border border-border/80 bg-background">
         <Image
           src={cardDataUrl}
           alt={`${LAUNCHPAD.name} participant card for ${data.fullName}`}
@@ -101,7 +101,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
         <button
           type="button"
           onClick={() => downloadBase64(data.cardPdfBase64, "application/pdf", `${data.fileNameBase}.pdf`)}
-          className="btn-secondary w-full bg-card px-4 py-3 text-sm"
+          className="btn-secondary w-full px-4 py-3 text-sm"
         >
           <FileText className="h-4 w-4" />
           Download PDF
@@ -109,11 +109,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
       </div>
 
       <div
-        className={
-          participantEmailSent
-            ? "mt-4 rounded-xl border border-accent/25 bg-accent/5 p-4 text-sm"
-            : "mt-4 rounded-xl border border-amber-500/35 bg-amber-500/10 p-4 text-sm"
-        }
+        className="mt-4 rounded-lg border border-border/80 bg-background p-4 text-sm"
         role="status"
       >
         {participantEmailSent ? (

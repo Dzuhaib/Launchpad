@@ -18,7 +18,7 @@ const PrivacyPolicy = () => {
             transition={{ duration: 0.6 }}
           >
             <Link
-              href="/launchpad"
+              href="/"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-8"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -230,13 +230,13 @@ const PrivacyPolicy = () => {
                     <h3 className="font-semibold mb-2">Launchpad</h3>
                     <ul className="space-y-2 text-sm">
                       <li>
-                        <Link href="/launchpad" className="text-primary hover:underline">AI Launchpad 2027</Link>
+                        <Link href="/" className="text-primary hover:underline">AI Launchpad 2027</Link>
                       </li>
                       <li>
-                        <Link href="/launchpad#register" className="text-primary hover:underline">Register for Free</Link>
+                        <Link href="/#register" className="text-primary hover:underline">Register for Free</Link>
                       </li>
                       <li>
-                        <Link href="/launchpad#faq" className="text-primary hover:underline">Launchpad FAQ</Link>
+                        <Link href="/#faq" className="text-primary hover:underline">Launchpad FAQ</Link>
                       </li>
                     </ul>
                   </div>
