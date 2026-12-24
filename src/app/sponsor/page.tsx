@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import SponsorPage from "@/views/SponsorPage";
-import { getSponsorMetadata } from "@/lib/launchpad/seo";
+import { getSponsorMetadata, getSponsorSchema } from "@/lib/launchpad/seo";
 
 export const metadata: Metadata = getSponsorMetadata();
 
 export default function Page() {
-  return <SponsorPage />;
+  const schema = getSponsorSchema();
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <SponsorPage />
+    </>
+  );
 }

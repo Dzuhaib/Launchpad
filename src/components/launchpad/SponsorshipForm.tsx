@@ -11,7 +11,7 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 const inputClass =
-  "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition-shadow placeholder:text-muted-foreground/65 focus:border-primary focus:ring-2 focus:ring-primary/25 aria-[invalid=true]:border-destructive";
+  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive";
 const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
 
 function resetTurnstile() {
@@ -19,7 +19,12 @@ function resetTurnstile() {
   (window as unknown as { turnstile?: { reset?: () => void } }).turnstile?.reset?.();
 }
 
-export function SponsorshipForm() {
+interface SponsorshipFormProps {
+  budget: string;
+  onBudgetChange: (budget: string) => void;
+}
+
+export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps) {
   const [status, setStatus] = useState<"idle" | "submitting">("idle");
   const [error, setError] = useState("");
   const [errorField, setErrorField] = useState<string | undefined>();
@@ -43,7 +48,7 @@ export function SponsorshipForm() {
       role: String(formData.get("role") ?? ""),
       website: String(formData.get("website") ?? ""),
       interest: String(formData.get("interest") ?? ""),
-      budget: String(formData.get("budget") ?? ""),
+      budget,
       message: String(formData.get("message") ?? ""),
       contactConsent: formData.get("contactConsent") === "on",
       turnstileToken: String(formData.get("cf-turnstile-response") ?? ""),
@@ -73,6 +78,7 @@ export function SponsorshipForm() {
 
       resetTurnstile();
       form.reset();
+      onBudgetChange("discuss");
       setConfirmationSent(result.sponsorConfirmation === true);
       setSubmittedName(payload.name.split(/\s+/)[0] || payload.name);
       setStatus("idle");
@@ -85,18 +91,16 @@ export function SponsorshipForm() {
 
   if (submittedName) {
     return (
-      <div className="rounded-[1.75rem] border border-border/70 bg-card p-6 text-foreground shadow-[var(--shadow-lift)] sm:p-8">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-          <CheckCircle2 className="h-6 w-6" />
+      <div className="rounded-xl border border-border/80 bg-card p-6 text-foreground sm:p-8">
+        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground">
+          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h3 className="mt-5 text-2xl font-semibold text-foreground md:text-[1.8rem]">
+        <h3 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.02em] text-foreground">
           Thank you, {submittedName}. Your enquiry is on its way.
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           Our team has received your sponsorship enquiry and will reply by email, usually within two business days.
-          {confirmationSent
-            ? " We have also sent a confirmation to the email address you provided."
-            : ""}
+          {confirmationSent ? " We have also sent a confirmation to the email address you provided." : ""}
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           This is an enquiry only — no payment has been requested or taken.
@@ -104,7 +108,7 @@ export function SponsorshipForm() {
         <button
           type="button"
           onClick={() => setSubmittedName("")}
-          className="btn-secondary mt-6 bg-card px-5 py-3 text-sm"
+          className="mt-6 inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
         >
           Send another enquiry
         </button>
@@ -113,27 +117,23 @@ export function SponsorshipForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="rounded-[1.75rem] border border-border/70 bg-card p-5 text-foreground shadow-[var(--shadow-lift)] sm:p-7"
-    >
+    <form onSubmit={handleSubmit} className="rounded-xl border border-border/80 bg-card p-5 text-foreground sm:p-7">
       <div className="mb-6">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">
           Sponsorship enquiry
         </p>
-        <h3 className="mt-2 text-2xl font-semibold text-foreground">Let&apos;s talk about partnering.</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Tell us a little about your organization and how you would like to support the Launchpad.
-        </p>
+        <h3 className="mt-2 font-sans text-xl font-semibold tracking-[-0.02em] text-foreground">
+          Tell us what you have in mind.
+        </h3>
       </div>
 
       {error ? (
         <div
           id="sponsor-form-error"
           role="alert"
-          className="mb-5 flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/5 p-3.5 text-sm text-destructive"
+          className="mb-5 flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3.5 text-sm text-destructive"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{error}</span>
         </div>
       ) : null}
@@ -251,16 +251,22 @@ export function SponsorshipForm() {
           </div>
           <div className="min-w-0">
             <label htmlFor="sponsor-budget" className={labelClass}>
-              Budget range <span className="font-normal text-muted-foreground">(optional)</span>
+              Sponsorship tier <span className="font-normal text-muted-foreground">(optional)</span>
             </label>
-            <select id="sponsor-budget" name="budget" defaultValue="discuss" className={inputClass}>
+            <select
+              id="sponsor-budget"
+              name="budget"
+              value={budget}
+              onChange={(event) => onBudgetChange(event.target.value)}
+              className={inputClass}
+            >
               {SPONSORSHIP_BUDGETS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
               ))}
             </select>
-            <p className={helperClass}>Flexible — in-kind and non-cash support are welcome too.</p>
+            <p className={helperClass}>In-kind and custom support are welcome too.</p>
           </div>
         </div>
 
@@ -293,11 +299,11 @@ export function SponsorshipForm() {
             required
             aria-invalid={errorField === "contactConsent" ? true : undefined}
             aria-describedby={errorField === "contactConsent" ? "sponsor-form-error" : undefined}
-            className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-[hsl(var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-[hsl(var(--foreground))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           />
           <label htmlFor="sponsor-consent" className="text-sm leading-relaxed text-muted-foreground">
             I agree that AIVIZED may contact me about this sponsorship enquiry.{" "}
-            <a href="/privacy-policy" className="font-medium text-primary underline underline-offset-2">
+            <a href="/privacy-policy" className="font-medium text-foreground underline underline-offset-2">
               Privacy Policy
             </a>{" "}
             <span className="text-primary">*</span>
@@ -323,29 +329,28 @@ export function SponsorshipForm() {
           />
         </div>
 
-        <button type="submit" disabled={status === "submitting"} className="btn-primary w-full px-5 py-3.5 text-sm">
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-60"
+        >
           {status === "submitting" ? (
             <>
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               Sending your enquiry...
             </>
           ) : (
             <>
-              <Send className="h-4 w-4" />
+              <Send className="h-4 w-4" aria-hidden="true" />
               Send sponsorship enquiry
             </>
           )}
         </button>
 
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <ShieldCheck className="h-3.5 w-3.5 text-accent" />
-            No payment details requested · Enquiries answered by email
-          </p>
-          <p className="text-[11px] leading-relaxed text-muted-foreground/80">
-            This form is an enquiry only. Any sponsorship scope is agreed separately in writing.
-          </p>
-        </div>
+        <p className="flex items-center justify-center gap-1.5 text-center text-xs text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          No payment details requested · Enquiries answered by email
+        </p>
       </div>
     </form>
   );

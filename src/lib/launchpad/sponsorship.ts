@@ -9,14 +9,41 @@ export const SPONSORSHIP_INTERESTS = [
   { value: "other", label: "Something else" },
 ] as const;
 
-export const SPONSORSHIP_BUDGETS = [
-  { value: "discuss", label: "Prefer to discuss" },
-  { value: "under-500", label: "Under $500" },
-  { value: "500-2000", label: "$500 – $2,000" },
-  { value: "2000-5000", label: "$2,000 – $5,000" },
-  { value: "5000-plus", label: "$5,000+" },
-  { value: "in-kind", label: "In-kind support" },
+export const SPONSORSHIP_TIERS = [
+  {
+    name: "Community",
+    budget: "pkr-10000",
+    price: "PKR 10,000",
+    amount: 10000,
+    description: "For individuals and small teams.",
+    features: ["Logo on the sponsor page", "Mention in the launch recap", "Support free access"],
+    featured: false,
+  },
+  {
+    name: "Growth",
+    budget: "pkr-25000",
+    price: "PKR 25,000",
+    amount: 25000,
+    description: "For teams that want more reach.",
+    features: ["Everything in Community", "Featured social mention", "Workshop or mentor session"],
+    featured: true,
+  },
+  {
+    name: "Launch",
+    budget: "pkr-50000",
+    price: "PKR 50,000",
+    amount: 50000,
+    description: "For organizations backing the full cohort.",
+    features: ["Everything in Growth", "Top sponsor placement", "Partner spotlight"],
+    featured: false,
+  },
 ] as const;
+
+export const SPONSORSHIP_BUDGETS = [
+  ...SPONSORSHIP_TIERS.map((tier) => ({ value: tier.budget, label: tier.price })),
+  { value: "in-kind", label: "In-kind support" },
+  { value: "discuss", label: "Prefer to discuss" },
+];
 
 const interestValues = SPONSORSHIP_INTERESTS.map((item) => item.value) as [string, ...string[]];
 const budgetValues = SPONSORSHIP_BUDGETS.map((item) => item.value) as [string, ...string[]];

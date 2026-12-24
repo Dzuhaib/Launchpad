@@ -19,7 +19,7 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.aivized.com").
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#7C3AED",
+  themeColor: "#112B24",
 };
 
 export const metadata: Metadata = {
@@ -39,11 +39,18 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "AIVIZED AI Launchpad 2027",
     locale: "en_AE",
-    images: [{ url: "/launchpad-og.png", width: 1200, height: 630 }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "AIVIZED — AI Systems, Automation & Digital Growth",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/launchpad-og.png"],
+    images: ["/og-image.png"],
   },
   other: {
     "msapplication-TileImage": "/apple-touch-icon.png",

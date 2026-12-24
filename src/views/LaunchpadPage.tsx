@@ -624,37 +624,30 @@ const LaunchpadPage = () => {
         {/* Sponsor CTA */}
         <section id="sponsor" className="pb-10 md:pb-14">
           <div className="container-narrow">
-            <motion.div
-              {...reveal}
-              className="relative overflow-hidden rounded-[1.5rem] border border-border/70 surface-warm p-7 shadow-[var(--shadow-card)] md:p-10"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full border border-primary/15"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -left-16 h-52 w-52 rounded-full border border-accent/10"
-              />
-              <div className="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
+            <div className="rounded-xl border border-border/80 bg-card p-6 md:p-8">
+              <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between md:gap-10">
                 <div className="max-w-2xl">
-                  <p className="editorial-rule">Sponsor the Launchpad</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
+                    Sponsor the Launchpad
+                  </p>
                   <h2 className="mt-3 font-serif text-2xl font-semibold leading-tight text-foreground md:text-[2.1rem]">
                     Want to help more builders launch?
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                    Partner with AIVIZED to keep the Launchpad free and give students and developers the tools,
-                    mentors, and reach they need to build real AI products.
+                    Sponsorship starts from PKR 10,000 and helps keep the program free for every participant.
                   </p>
                 </div>
                 <div className="shrink-0">
-                  <Link href="/sponsor" className="btn-primary px-6 py-3.5 text-sm">
+                  <Link
+                    href="/sponsor"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+                  >
                     Become a Sponsor
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
 
