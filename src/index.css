@@ -1,0 +1,244 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fonts loaded via layout.tsx <link> tags */
+
+@layer base {
+  :root {
+    /* ── White canvas ── */
+    --background: 0 0% 100%;
+    --foreground: 215 22% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 22% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 22% 12%;
+
+    /* Terracotta — warm, human, grounded */
+    --primary: 16 60% 46%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 215 22% 12%;
+
+    --muted: 0 0% 100%;
+    --muted-foreground: 215 12% 36%;
+
+    /* Forest sage — natural, trustworthy */
+    --accent: 158 36% 30%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 34 18% 88%;
+    --input: 34 18% 88%;
+    --ring: 16 60% 46%;
+
+    /* Warm editorial surfaces — derived from the existing palette */
+    --surface: 38 38% 97%;
+    --surface-strong: 34 28% 94%;
+    --surface-ink: 215 22% 12%;
+
+    --radius: 0.75rem;
+
+    /* Flat tokens — no gradients */
+    --shadow-card: 0 1px 2px hsl(215 22% 12% / 0.03), 0 12px 30px -18px hsl(215 22% 12% / 0.12);
+    --shadow-lift: 0 2px 4px hsl(215 22% 12% / 0.03), 0 28px 60px -28px hsl(215 22% 12% / 0.2);
+    --shadow-primary: 0 10px 30px -14px hsl(16 60% 46% / 0.45);
+    --shadow-frame: 0 1px 1px hsl(215 22% 12% / 0.03), 0 18px 44px -24px hsl(215 22% 12% / 0.24);
+  }
+
+  .dark {
+    --background: 215 22% 9%;
+    --foreground: 40 18% 92%;
+    --card: 215 20% 11%;
+    --card-foreground: 40 18% 92%;
+    --muted: 215 14% 16%;
+    --muted-foreground: 40 8% 58%;
+    --border: 215 14% 19%;
+    --input: 215 14% 19%;
+    --surface: 215 18% 12%;
+    --surface-strong: 215 16% 15%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-manrope), system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center px-8 py-4 text-sm font-medium tracking-wide transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary;
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border-radius: var(--radius);
+    letter-spacing: 0.03em;
+  }
+
+  .btn-primary:hover {
+    background: hsl(16 60% 40%);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-primary);
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-all duration-200 border border-border hover:border-primary/60 rounded-lg;
+    color: hsl(var(--foreground));
+  }
+
+  .btn-secondary:hover {
+    background: hsl(var(--secondary));
+  }
+
+  /* Gradient text replaced with flat primary colour */
+  .text-gradient {
+    color: hsl(var(--primary));
+  }
+
+  .text-gradient-accent {
+    color: hsl(var(--accent));
+  }
+
+  /* ── Cards ── */
+  .card-premium {
+    @apply relative overflow-hidden rounded-2xl border border-border/70 transition-all duration-300;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-premium:hover {
+    border-color: hsl(var(--primary) / 0.3);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .visual-panel {
+    @apply rounded-xl border border-border/50;
+    background-color: hsl(var(--surface));
+  }
+
+  /* ── Underline link animation ── */
+  .magnetic-link {
+    @apply relative inline-block transition-colors duration-300;
+  }
+
+  .magnetic-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-primary scale-x-0 origin-right transition-transform duration-300;
+  }
+
+  .magnetic-link:hover::after {
+    @apply scale-x-100 origin-left;
+  }
+
+  /* ── Layout ── */
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto px-6 md:px-8;
+  }
+
+  .surface-warm {
+    background-color: hsl(var(--surface));
+  }
+
+  .surface-paper {
+    background-color: hsl(var(--surface-strong));
+  }
+
+  .image-frame {
+    @apply relative overflow-hidden rounded-xl border border-border bg-card;
+    box-shadow: var(--shadow-card);
+  }
+
+  .image-frame img {
+    @apply w-full h-full object-cover;
+  }
+
+  .editorial-rule {
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-primary/80;
+  }
+
+  .editorial-rule::before {
+    content: "";
+    @apply h-px w-8 bg-primary/60;
+  }
+
+  /* ── Small section label ── */
+  .label-tag {
+    @apply inline-block text-xs font-medium uppercase tracking-[0.18em] text-primary/75;
+  }
+
+  /* ── Pill badge (flat, no glow) ── */
+  .pill-badge {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-border bg-secondary text-xs font-medium text-muted-foreground;
+  }
+
+  /* ── Stat pill (horizontal footer stripe) ── */
+  .stat-strip {
+    @apply flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Very subtle grain — adds "craft" quality without being distracting */
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+}
+
