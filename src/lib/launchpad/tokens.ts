@@ -1,5 +1,5 @@
 import { createHmac, randomInt, timingSafeEqual } from "crypto";
-import { LAUNCHPAD } from "@/data/launchpadData";
+import { INDUSTRIES, LAUNCHPAD } from "@/data/launchpadData";
 import { getLaunchpadSiteUrl } from "@/lib/launchpad/site";
 
 export { getLaunchpadSiteUrl };
@@ -14,6 +14,7 @@ export interface LaunchpadTokenPayload {
   registrationType?: "solo" | "team";
   teamName?: string;
   teamSize?: number;
+  industry?: string;
 }
 
 function getSigningSecret() {
@@ -75,6 +76,12 @@ export function verifyLaunchpadToken(token: string): LaunchpadTokenPayload | nul
       return null;
     }
     if (parsed.teamName !== undefined && typeof parsed.teamName !== "string") return null;
+    if (
+      parsed.industry !== undefined &&
+      (typeof parsed.industry !== "string" || !INDUSTRIES.some((item) => item.value === parsed.industry))
+    ) {
+      return null;
+    }
     if (
       parsed.teamSize !== undefined &&
       (typeof parsed.teamSize !== "number" || !Number.isInteger(parsed.teamSize) || parsed.teamSize < 1 || parsed.teamSize > 10)

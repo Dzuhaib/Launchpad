@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AlertCircle, CheckCircle2, ExternalLink, FileText, ImageIcon, RotateCcw } from "lucide-react";
 import { ShareLinks } from "@/components/launchpad/ShareLinks";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { getIndustryLabel } from "@/lib/launchpad/industries";
 import type { LaunchpadRegistrationResult } from "@/lib/launchpad/types";
 
 interface RegistrationSuccessProps {
@@ -35,6 +36,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
   const adminEmailSent = data.emailStatus.admin;
   const isTeam = data.registrationType === "team";
   const teamSize = data.teamMembers.length + 1;
+  const industryLabel = getIndustryLabel(data.industry);
 
   return (
     <div className="rounded-xl border border-border/80 bg-card p-5 sm:p-7">
@@ -67,6 +69,23 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
           </>
         )}
       </p>
+
+      <div className="mt-4 rounded-lg border border-border/80 bg-background p-3.5 text-xs leading-relaxed text-muted-foreground">
+        <p>
+          <span className="font-semibold uppercase tracking-[0.12em] text-foreground/60">
+            Industry / category:
+          </span>{" "}
+          <span className="text-foreground">{industryLabel}</span>
+        </p>
+        {data.realWorldProblem ? (
+          <p className="mt-2">
+            <span className="font-semibold uppercase tracking-[0.12em] text-foreground/60">
+              Real-world problem / criteria:
+            </span>{" "}
+            <span className="whitespace-pre-wrap text-foreground">{data.realWorldProblem}</span>
+          </p>
+        ) : null}
+      </div>
 
       {isTeam ? (
         <div className="mt-4 rounded-lg border border-border/80 bg-background p-3.5 text-xs leading-relaxed text-muted-foreground">

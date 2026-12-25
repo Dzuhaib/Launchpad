@@ -5,6 +5,8 @@ export interface LaunchpadRegistrationResult {
   registrationType: "solo" | "team";
   teamName: string;
   teamMembers: string[];
+  industry: string;
+  realWorldProblem: string;
   status: "Registered";
   registeredAt: string;
   verificationUrl: string;

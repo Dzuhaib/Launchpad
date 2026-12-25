@@ -5,7 +5,14 @@ import Image from "next/image";
 import { AlertCircle, CheckCircle2, Loader2, Plus, ShieldCheck, Upload, User, Users, X } from "lucide-react";
 import { RegistrationFormSkeleton } from "@/components/launchpad/RegistrationFormSkeleton";
 import { RegistrationSuccess } from "@/components/launchpad/RegistrationSuccess";
-import { LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES, TEAM_LIMITS } from "@/data/launchpadData";
+import {
+  INDUSTRIES,
+  LEARNING_LEVELS,
+  OPEN_INNOVATION_VALUE,
+  PRIMARY_SKILLS,
+  REFERRAL_SOURCES,
+  TEAM_LIMITS,
+} from "@/data/launchpadData";
 import type { LaunchpadRegistrationResult } from "@/lib/launchpad/types";
 import {
   getFirstValidationError,
@@ -33,6 +40,8 @@ const fieldIdMap: Record<string, string> = {
   institute: "institute",
   learningLevel: "learningLevel",
   primarySkill: "primarySkill",
+  industry: "industry",
+  realWorldProblem: "realWorldProblem",
   githubUrl: "githubUrl",
   linkedinUrl: "linkedinUrl",
   portfolioUrl: "portfolioUrl",
@@ -78,6 +87,8 @@ function readStoredRegistration(): LaunchpadRegistrationResult | null {
       typeof parsed.teamName === "string" &&
       Array.isArray(parsed.teamMembers) &&
       parsed.teamMembers.every((member) => typeof member === "string") &&
+      (parsed.industry === undefined || typeof parsed.industry === "string") &&
+      (parsed.realWorldProblem === undefined || typeof parsed.realWorldProblem === "string") &&
       typeof parsed.verificationUrl === "string" &&
       typeof parsed.shareUrl === "string" &&
       typeof parsed.fileNameBase === "string" &&
@@ -87,7 +98,11 @@ function readStoredRegistration(): LaunchpadRegistrationResult | null {
       typeof parsed.emailStatus.participant === "boolean" &&
       typeof parsed.emailStatus.admin === "boolean"
     ) {
-      return parsed as LaunchpadRegistrationResult;
+      return {
+        ...parsed,
+        industry: parsed.industry ?? "",
+        realWorldProblem: parsed.realWorldProblem ?? "",
+      } as LaunchpadRegistrationResult;
     }
   } catch {
     return null;
@@ -107,8 +122,11 @@ export function RegistrationForm() {
   const [registrationType, setRegistrationType] = useState<"solo" | "team">("solo");
   const [teamName, setTeamName] = useState("");
   const [teamMembers, setTeamMembers] = useState<string[]>([""]);
+  const [industry, setIndustry] = useState("");
+  const [realWorldProblem, setRealWorldProblem] = useState("");
   const photoInputRef = useRef<HTMLInputElement>(null);
   const isTeam = registrationType === "team";
+  const isOpenInnovation = industry === OPEN_INNOVATION_VALUE;
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -209,6 +227,8 @@ export function RegistrationForm() {
       whatsapp: String(formData.get("whatsapp") ?? ""),
       learningLevel: String(formData.get("learningLevel") ?? ""),
       primarySkill: String(formData.get("primarySkill") ?? ""),
+      industry,
+      realWorldProblem: isOpenInnovation ? realWorldProblem : "",
       institute: String(formData.get("institute") ?? ""),
       city: String(formData.get("city") ?? ""),
       country: String(formData.get("country") ?? ""),
@@ -268,6 +288,8 @@ export function RegistrationForm() {
       setRegistrationType("solo");
       setTeamName("");
       setTeamMembers([""]);
+      setIndustry("");
+      setRealWorldProblem("");
       setPhotoError("");
       setError("");
       setErrorField(undefined);
@@ -295,6 +317,8 @@ export function RegistrationForm() {
     setRegistrationType("solo");
     setTeamName("");
     setTeamMembers([""]);
+    setIndustry("");
+    setRealWorldProblem("");
     setStatus("idle");
   };
 
@@ -633,6 +657,68 @@ export function RegistrationForm() {
                 ))}
               </select>
             </div>
+          </div>
+        </div>
+
+        <div className="border-t border-border/60 pt-5">
+          <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-foreground/60">
+            Industry / category
+          </p>
+          <div className="space-y-4">
+            <div>
+              <label htmlFor="industry" className={labelClass}>
+                Which industry or category do you want to work in? <span className="text-primary">*</span>
+              </label>
+              <select
+                id="industry"
+                name="industry"
+                required
+                value={industry}
+                onChange={(event) => setIndustry(event.target.value)}
+                aria-invalid={errorField === "industry" ? true : undefined}
+                aria-describedby={errorField === "industry" ? "launchpad-registration-error" : undefined}
+                className={inputClass}
+              >
+                <option value="" disabled>
+                  Select an industry or category
+                </option>
+                {INDUSTRIES.map((item) => (
+                  <option key={item.value} value={item.value}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+              <p className={helperClass}>
+                Pick the area you want to build for. Choose Open Innovation if your real-world problem does not fit
+                one industry.
+              </p>
+            </div>
+
+            {isOpenInnovation ? (
+              <div>
+                <label htmlFor="realWorldProblem" className={labelClass}>
+                  Real-world problem or criteria you want to work on <span className="text-primary">*</span>
+                </label>
+                <textarea
+                  id="realWorldProblem"
+                  name="realWorldProblem"
+                  required
+                  minLength={20}
+                  maxLength={600}
+                  rows={4}
+                  value={realWorldProblem}
+                  onChange={(event) => setRealWorldProblem(event.target.value)}
+                  placeholder="e.g. Help small clinics reduce missed appointments with automated follow-ups and clearer scheduling."
+                  aria-invalid={errorField === "realWorldProblem" ? true : undefined}
+                  aria-describedby={errorField === "realWorldProblem" ? "launchpad-registration-error" : "realWorldProblem-help"}
+                  className={`${inputClass} min-h-[112px] resize-y`}
+                />
+                <p id="realWorldProblem-help" className={helperClass}>
+                  Describe the problem, who it affects, and the criteria or outcome you want to work toward
+                  (20–600 characters).
+                </p>
+              </div>
+            ) : null}
           </div>
         </div>
 

@@ -69,8 +69,9 @@ const PrivacyPolicy = () => {
                   and country.
                 </li>
                 <li>
-                  Your learning level, primary technical skill, institute or learning platform, and why
-                  you want to join.
+                  Your learning level, primary technical skill, industry or category, any real-world
+                  problem or criteria you provide for Open Innovation, institute or learning platform,
+                  and why you want to join.
                 </li>
                 <li>
                   Optional details such as your startup idea, GitHub, LinkedIn, or portfolio links, how

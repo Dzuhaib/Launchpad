@@ -1,5 +1,6 @@
 import { LAUNCHPAD, LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES } from "@/data/launchpadData";
 import { escapeHtml } from "@/lib/http";
+import { getIndustryLabel } from "@/lib/launchpad/industries";
 import {
   getAdminEmail,
   getFromEmail,
@@ -44,6 +45,7 @@ function buildParticipantHtml(input: LaunchpadEmailInput) {
   const isTeam = registration.registrationType === "team";
   const teamSize = registration.teamMembers.length + 1;
   const roleLabel = isTeam ? `Team owner · ${registration.teamName} (${teamSize} members including you)` : "Solo participant";
+  const industryLabel = getIndustryLabel(registration.industry);
 
   return `
     <div style="margin:0;padding:24px 12px;background:#F3EBDD;font-family:Arial,Helvetica,sans-serif;color:#15241F">
@@ -63,6 +65,8 @@ function buildParticipantHtml(input: LaunchpadEmailInput) {
               <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:24px;font-weight:700;letter-spacing:1px">${escapeHtml(participantId)}</p>
               <p style="margin:12px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Status: <strong style="color:#F8F3EA">Registered</strong> · ${escapeHtml(LAUNCHPAD.name)}</p>
               <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Registration type: <strong style="color:#F8F3EA">${escapeHtml(roleLabel)}</strong></p>
+              <p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Industry / category: <strong style="color:#F8F3EA">${escapeHtml(industryLabel)}</strong></p>
+              ${registration.realWorldProblem ? `<p style="margin:8px 0 0;font-size:14px;line-height:1.5;color:#D9C9B7">Real-world problem / criteria: <strong style="color:#F8F3EA">${escapeHtml(registration.realWorldProblem)}</strong></p>` : ""}
             </div>
             <p style="margin:0 0 16px;font-size:16px;line-height:1.65">AIVIZED AI Launchpad is designed to help students and developers move beyond learning and start building real-world AI products.</p>
             <p style="margin:0 0 16px;font-size:16px;line-height:1.65">${isTeam ? "As team owner, your digital participant card is attached to this email as a PNG image and a PDF. The card is issued only to you as the team owner; teammates do not receive separate cards." : "Your digital participant card is attached to this email as a PNG image and a PDF."} You can also open your verified participant pass online:</p>
@@ -103,6 +107,7 @@ function buildAdminHtml(input: LaunchpadEmailInput) {
   const { registration, participantId, verificationUrl, registeredAt } = input;
   const learningLevel = labelFor(LEARNING_LEVELS, registration.learningLevel);
   const primarySkill = labelFor(PRIMARY_SKILLS, registration.primarySkill);
+  const industryLabel = getIndustryLabel(registration.industry);
   const referralSource = registration.referralSource
     ? labelFor(REFERRAL_SOURCES, registration.referralSource)
     : "Not provided";
@@ -136,6 +141,7 @@ function buildAdminHtml(input: LaunchpadEmailInput) {
         <table style="width:100%;border-collapse:collapse;margin-bottom:22px">
           ${detailRow("Learning level", learningLevel)}
           ${detailRow("Primary skill", primarySkill)}
+          ${detailRow("Industry / category", industryLabel)}
           ${detailRow("Institute / platform", registration.institute)}
           ${detailRow("City", registration.city)}
           ${detailRow("Country", registration.country)}
@@ -152,6 +158,8 @@ function buildAdminHtml(input: LaunchpadEmailInput) {
         <h2 style="margin:0 0 8px;font-size:16px;color:#15241F">Goals & idea</h2>
         <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#68766E">Why they want to join</p>
         <p style="margin:0 0 18px;white-space:pre-wrap;font-size:14px;line-height:1.65;color:#15241F">${escapeHtml(registration.reason)}</p>
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#68766E">Real-world problem / criteria</p>
+        <p style="margin:0 0 18px;white-space:pre-wrap;font-size:14px;line-height:1.65;color:#15241F">${escapeHtml(registration.realWorldProblem || "Not provided")}</p>
         <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#68766E">Existing idea</p>
         <p style="margin:0 0 18px;white-space:pre-wrap;font-size:14px;line-height:1.65;color:#15241F">${escapeHtml(registration.startupIdea || "Not provided")}</p>
 

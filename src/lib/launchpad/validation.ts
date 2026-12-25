@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES, TEAM_LIMITS } from "@/data/launchpadData";
+import {
+  INDUSTRIES,
+  LEARNING_LEVELS,
+  OPEN_INNOVATION_VALUE,
+  PRIMARY_SKILLS,
+  REFERRAL_SOURCES,
+  TEAM_LIMITS,
+} from "@/data/launchpadData";
 
 export const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
 export const MAX_REQUEST_BYTES = 6 * 1024 * 1024;
@@ -8,6 +15,7 @@ export const ALLOWED_PHOTO_TYPES = ["image/jpeg", "image/jpg", "image/png", "ima
 const learningLevelValues = LEARNING_LEVELS.map((item) => item.value) as [string, ...string[]];
 const primarySkillValues = PRIMARY_SKILLS.map((item) => item.value) as [string, ...string[]];
 const referralValues = REFERRAL_SOURCES.map((item) => item.value) as [string, ...string[]];
+const industryValues = INDUSTRIES.map((item) => item.value) as [string, ...string[]];
 
 function isHttpUrl(value: string) {
   try {
@@ -82,6 +90,13 @@ export const launchpadRegistrationSchema = z
       }),
     learningLevel: z.enum(learningLevelValues, { message: "Please choose your current learning level." }),
     primarySkill: z.enum(primarySkillValues, { message: "Please choose your primary technical skill." }),
+    industry: z.enum(industryValues, { message: "Please choose an industry or category." }),
+    realWorldProblem: z
+      .string()
+      .trim()
+      .max(600, "Please keep your real-world problem or criteria to 600 characters or fewer.")
+      .optional()
+      .default(""),
     institute: z
       .string()
       .trim()
@@ -109,6 +124,15 @@ export const launchpadRegistrationSchema = z
     }),
   })
   .superRefine((data, ctx) => {
+    if (data.industry === OPEN_INNOVATION_VALUE && data.realWorldProblem.length < 20) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["realWorldProblem"],
+        message:
+          "Tell us the real-world problem or criteria you want to work on (at least 20 characters).",
+      });
+    }
+
     if (data.registrationType !== "team") return;
 
     if (data.teamName.length < 2) {
@@ -127,11 +151,11 @@ export const launchpadRegistrationSchema = z
       });
     }
   })
-  .transform((data) =>
-    data.registrationType === "team"
-      ? data
-      : { ...data, teamName: "", teamMembers: [] },
-  );
+  .transform((data) => ({
+    ...data,
+    ...(data.industry === OPEN_INNOVATION_VALUE ? {} : { realWorldProblem: "" }),
+    ...(data.registrationType === "team" ? {} : { teamName: "", teamMembers: [] }),
+  }));
 
 export type LaunchpadRegistration = z.infer<typeof launchpadRegistrationSchema>;
 

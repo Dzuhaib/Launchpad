@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ShareLinks } from "@/components/launchpad/ShareLinks";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { getIndustryLabel } from "@/lib/launchpad/industries";
 import { shortenLaunchpadUrl } from "@/lib/launchpad/shorten";
 import {
   buildVerificationUrl,
@@ -43,6 +44,7 @@ export default async function Page({
   const verified = payload && payload.sub.toUpperCase() === normalizedId ? payload : null;
   const isTeam = verified?.registrationType === "team";
   const teamSize = verified?.teamSize || (verified?.teamName ? 2 : 1);
+  const industryLabel = verified?.industry ? getIndustryLabel(verified.industry) : "";
   const shareVerificationUrl = verified
     ? await shortenLaunchpadUrl(buildVerificationUrl(verified.sub, token))
     : "";
@@ -122,6 +124,14 @@ export default async function Page({
                         {isTeam ? "Team owner" : "Solo participant"}
                       </p>
                     </div>
+                    {industryLabel ? (
+                      <div>
+                        <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
+                          Industry / category
+                        </p>
+                        <p className="mt-1.5 text-sm font-semibold text-foreground">{industryLabel}</p>
+                      </div>
+                    ) : null}
                     <div>
                       <p className="text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-foreground/55">
                         Status

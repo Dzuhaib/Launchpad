@@ -61,6 +61,7 @@ const roadmapImages = [
 const registrationPoints = [
   "Solo or team registration",
   `Teams: ${TEAM_LIMITS.minSize}–${TEAM_LIMITS.maxSize} incl. owner`,
+  "Choose an industry or Open Innovation",
   "PNG + PDF card with a verified link",
   "Free · No account needed",
 ];
@@ -507,8 +508,9 @@ const LaunchpadPage = () => {
                   Register for free.
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  Register solo or as a team of {TEAM_LIMITS.minSize}�?"{TEAM_LIMITS.maxSize}. Your participant card
-                  is generated instantly and emailed with a verified link.
+                  Register solo or as a team of {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize}. Choose your industry
+                  or Open Innovation, and your participant card is generated instantly and emailed with a verified
+                  link.
                 </p>
 
                 <p className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/25 bg-background px-3.5 py-2 text-sm font-semibold text-primary">

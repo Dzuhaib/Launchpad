@@ -28,6 +28,19 @@ export const PRIMARY_SKILLS = [
   { value: "exploring", label: "Other / Still exploring" },
 ] as const;
 
+export const OPEN_INNOVATION_VALUE = "open-innovation";
+
+export const INDUSTRIES = [
+  { value: "healthcare-wellness", label: "Healthcare & Wellness" },
+  { value: "real-estate-property", label: "Real Estate & Property" },
+  { value: "education-edtech", label: "Education & EdTech" },
+  { value: "ecommerce-retail", label: "E-commerce & Retail" },
+  { value: "sales-marketing", label: "Sales & Marketing" },
+  { value: "finance-business-ops", label: "Finance & Business Operations" },
+  { value: "hr-recruitment", label: "HR & Recruitment" },
+  { value: OPEN_INNOVATION_VALUE, label: "Open Innovation" },
+] as const;
+
 export const REFERRAL_SOURCES = [
   { value: "linkedin", label: "LinkedIn" },
   { value: "instagram", label: "Instagram" },
@@ -214,6 +227,11 @@ export const FAQS = [
     question: "Who can join?",
     answer:
       "Students and developers ready to build with AI. Beginners are welcome; no finished idea or prior AI experience is required.",
+  },
+  {
+    question: "Which industries can I build for?",
+    answer:
+      "Choose Healthcare & Wellness, Real Estate & Property, Education & EdTech, E-commerce & Retail, Sales & Marketing, Finance & Business Operations, HR & Recruitment, or Open Innovation. Open Innovation lets you describe your own real-world problem and criteria.",
   },
   {
     question: "Can I register solo or as a team?",

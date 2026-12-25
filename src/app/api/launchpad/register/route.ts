@@ -106,6 +106,8 @@ export async function POST(req: NextRequest) {
       whatsapp: textField(formData, "whatsapp"),
       learningLevel: textField(formData, "learningLevel"),
       primarySkill: textField(formData, "primarySkill"),
+      industry: textField(formData, "industry"),
+      realWorldProblem: rawField(formData, "realWorldProblem"),
       institute: textField(formData, "institute"),
       city: textField(formData, "city"),
       country: textField(formData, "country"),
@@ -217,6 +219,7 @@ export async function POST(req: NextRequest) {
       status: "Registered",
       program: LAUNCHPAD.name,
       registrationType: registration.registrationType,
+      industry: registration.industry,
       ...(isTeam ? { teamName: registration.teamName, teamSize } : {}),
     });
     const fullVerificationUrl = buildVerificationUrl(participantId, token);
@@ -286,6 +289,8 @@ export async function POST(req: NextRequest) {
           registrationType: registration.registrationType,
           teamName: registration.teamName,
           teamMembers: registration.teamMembers,
+          industry: registration.industry,
+          realWorldProblem: registration.realWorldProblem,
           status: "Registered",
           registeredAt: registeredAt.toISOString(),
           verificationUrl,
