@@ -43,6 +43,9 @@ export const Footer = () => {
                 alt="AIVIZED"
                 width={600}
                 height={200}
+                sizes="128px"
+                loading="lazy"
+                decoding="async"
                 className="h-10 w-auto"
               />
             </Link>

@@ -15,8 +15,12 @@ export const SPONSORSHIP_TIERS = [
     budget: "pkr-10000",
     price: "PKR 10,000",
     amount: 10000,
-    description: "For individuals and small teams.",
-    features: ["Logo on the sponsor page", "Mention in the launch recap", "Support free access"],
+    description: "For individuals and small teams backing the cohort.",
+    features: [
+      "Your logo showcased on the Launchpad website",
+      "A dedicated social post about your sponsorship",
+      "Your logo showcased during Google Meet sessions",
+    ],
     featured: false,
   },
   {
@@ -24,18 +28,13 @@ export const SPONSORSHIP_TIERS = [
     budget: "pkr-25000",
     price: "PKR 25,000",
     amount: 25000,
-    description: "For teams that want more reach.",
-    features: ["Everything in Community", "Featured social mention", "Workshop or mentor session"],
+    description: "For teams that want deeper visibility with participants.",
+    features: [
+      "Everything in Community, plus:",
+      "Your logo on participant cards",
+      "Your logo on participant certificates",
+    ],
     featured: true,
-  },
-  {
-    name: "Launch",
-    budget: "pkr-50000",
-    price: "PKR 50,000",
-    amount: 50000,
-    description: "For organizations backing the full cohort.",
-    features: ["Everything in Growth", "Top sponsor placement", "Partner spotlight"],
-    featured: false,
   },
 ] as const;
 

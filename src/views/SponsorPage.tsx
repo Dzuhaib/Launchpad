@@ -121,7 +121,7 @@ const SponsorPage = () => {
               </p>
             </div>
 
-            <div className="mt-10 grid gap-5 lg:grid-cols-3">
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
               {SPONSORSHIP_TIERS.map((tier) => (
                 <article
                   key={tier.name}

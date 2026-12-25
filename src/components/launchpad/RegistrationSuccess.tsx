@@ -85,6 +85,7 @@ export function RegistrationSuccess({ data, onReset }: RegistrationSuccessProps)
           width={1200}
           height={750}
           unoptimized
+          decoding="async"
           className="h-auto w-full"
         />
       </div>

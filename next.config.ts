@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 82],
   },
   outputFileTracingIncludes: {
     "/api/launchpad/register": [

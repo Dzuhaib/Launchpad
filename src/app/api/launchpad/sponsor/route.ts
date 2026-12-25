@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
     }
 
     const ip = getClientIp(req.headers);
-    if (isSponsorRateLimited(req.headers)) {
+    if (await isSponsorRateLimited(req.headers)) {
       return NextResponse.json(
         { ok: false, error: "Too many sponsorship enquiries. Please try again in a few minutes." },
         { status: 429, headers: noStore },

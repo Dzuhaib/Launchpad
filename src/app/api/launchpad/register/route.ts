@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
     }
 
     const ip = getClientIp(req.headers);
-    if (isLaunchpadRateLimited(req.headers)) {
+    if (await isLaunchpadRateLimited(req.headers)) {
       return NextResponse.json(
         { ok: false, error: "Too many registration attempts. Please try again in a few minutes." },
         { status: 429, headers: noStore },
@@ -180,7 +180,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (!claimRecentEmail(registration.email)) {
+    if (!(await claimRecentEmail(registration.email))) {
       return NextResponse.json(
         {
           ok: false,
@@ -219,7 +219,7 @@ export async function POST(req: NextRequest) {
         teamMembers: registration.teamMembers,
       });
     } catch (error) {
-      releaseRecentEmail(registration.email);
+      await releaseRecentEmail(registration.email);
       claimedEmail = null;
       console.error("Launchpad card generation failed:", error instanceof Error ? error.message : error);
       return NextResponse.json(
@@ -284,7 +284,7 @@ export async function POST(req: NextRequest) {
       { headers: noStore },
     );
   } catch (error) {
-    if (claimedEmail) releaseRecentEmail(claimedEmail);
+    if (claimedEmail) await releaseRecentEmail(claimedEmail);
     console.error("Launchpad registration error:", error instanceof Error ? error.message : error);
     return NextResponse.json(
       { ok: false, error: "Something went wrong. Please try again or email aivized.com@gmail.com." },

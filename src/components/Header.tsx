@@ -25,7 +25,9 @@ export const Header = () => {
             alt="AIVIZED"
             width={600}
             height={200}
+            sizes="128px"
             priority
+            decoding="async"
             className="h-9 w-auto md:h-10"
           />
         </Link>

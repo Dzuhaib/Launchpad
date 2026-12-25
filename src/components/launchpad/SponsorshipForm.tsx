@@ -3,16 +3,41 @@
 import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Loader2, Send, ShieldCheck } from "lucide-react";
 import {
+  getFirstSponsorshipError,
   SPONSORSHIP_BUDGETS,
   SPONSORSHIP_INTERESTS,
+  sponsorshipEnquirySchema,
 } from "@/lib/launchpad/sponsorship";
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 const inputClass =
-  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive";
+  "w-full rounded-lg border border-border bg-background px-3.5 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive sm:py-2.5 sm:text-sm";
 const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
+
+const fieldIdMap: Record<string, string> = {
+  name: "sponsor-name",
+  email: "sponsor-email",
+  organization: "sponsor-organization",
+  role: "sponsor-role",
+  website: "sponsor-website",
+  interest: "sponsor-interest",
+  budget: "sponsor-budget",
+  message: "sponsor-message",
+  contactConsent: "sponsor-consent",
+};
+
+function focusField(field?: string) {
+  if (!field || typeof document === "undefined") return;
+  const element =
+    (document.getElementById(fieldIdMap[field] ?? field) as HTMLElement | null) ??
+    (document.querySelector(`[name="${field}"]`) as HTMLElement | null);
+  if (!element) return;
+  element.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
 
 function resetTurnstile() {
   if (typeof window === "undefined") return;
@@ -29,6 +54,7 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
   const [error, setError] = useState("");
   const [errorField, setErrorField] = useState<string | undefined>();
   const [submittedName, setSubmittedName] = useState("");
+  const [optimistic, setOptimistic] = useState(false);
   const [confirmationSent, setConfirmationSent] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -37,9 +63,6 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    setError("");
-    setErrorField(undefined);
-    setStatus("submitting");
 
     const payload = {
       name: String(formData.get("name") ?? ""),
@@ -55,6 +78,33 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
       lp_hp_sponsor: String(formData.get("lp_hp_sponsor") ?? ""),
     };
 
+    const clientValidation = sponsorshipEnquirySchema.safeParse({
+      name: payload.name,
+      email: payload.email,
+      organization: payload.organization,
+      role: payload.role,
+      website: payload.website,
+      interest: payload.interest,
+      budget: payload.budget,
+      message: payload.message,
+      contactConsent: payload.contactConsent,
+    });
+
+    if (!clientValidation.success) {
+      const { error: validationError, field } = getFirstSponsorshipError(clientValidation.error);
+      setError(validationError);
+      setErrorField(field);
+      focusField(field);
+      return;
+    }
+
+    setError("");
+    setErrorField(undefined);
+    setOptimistic(true);
+    setConfirmationSent(false);
+    setSubmittedName(payload.name.split(/\s+/)[0] || payload.name);
+    setStatus("submitting");
+
     try {
       const res = await fetch("/api/launchpad/sponsor", {
         method: "POST",
@@ -69,10 +119,14 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
       };
 
       if (!res.ok || !result.ok) {
-        setError(result.error || "We could not send your enquiry. Please try again.");
+        const message = result.error || "We could not send your enquiry. Please try again.";
+        setSubmittedName("");
+        setOptimistic(false);
+        setError(message);
         setErrorField(result.field);
         resetTurnstile();
         setStatus("idle");
+        window.setTimeout(() => focusField(result.field), 50);
         return;
       }
 
@@ -81,43 +135,70 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
       onBudgetChange("discuss");
       setConfirmationSent(result.sponsorConfirmation === true);
       setSubmittedName(payload.name.split(/\s+/)[0] || payload.name);
+      setOptimistic(false);
       setStatus("idle");
     } catch {
+      setSubmittedName("");
+      setOptimistic(false);
       setError("Network error. Please check your connection and try again.");
       resetTurnstile();
       setStatus("idle");
     }
   };
 
-  if (submittedName) {
-    return (
-      <div className="rounded-xl border border-border/80 bg-card p-6 text-foreground sm:p-8">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground">
-          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-        </div>
-        <h3 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.02em] text-foreground">
-          Thank you, {submittedName}. Your enquiry is on its way.
-        </h3>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          Our team has received your sponsorship enquiry and will reply by email, usually within two business days.
-          {confirmationSent ? " We have also sent a confirmation to the email address you provided." : ""}
-        </p>
-        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-          This is an enquiry only — no payment has been requested or taken.
-        </p>
-        <button
-          type="button"
-          onClick={() => setSubmittedName("")}
-          className="mt-6 inline-flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
-        >
-          Send another enquiry
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="rounded-xl border border-border/80 bg-card p-5 text-foreground sm:p-7">
+    <div>
+      {submittedName ? (
+        <div
+          role="status"
+          aria-live="polite"
+          className="rounded-xl border border-border/80 bg-card p-6 text-foreground sm:p-8"
+        >
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground">
+            {optimistic ? (
+              <Loader2 className="h-5 w-5 animate-spin motion-reduce:animate-none" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+            )}
+          </div>
+          <h3 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.02em] text-foreground">
+            {optimistic
+              ? `Thanks, ${submittedName}. Sending your enquiry...`
+              : `Thank you, ${submittedName}. Your enquiry is on its way.`}
+          </h3>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+            {optimistic
+              ? "We are submitting your details securely. Keep this page open for a moment."
+              : "Our team has received your sponsorship enquiry and will reply by email, usually within two business days."}
+            {!optimistic && confirmationSent
+              ? " We have also sent a confirmation to the email address you provided."
+              : ""}
+          </p>
+          {!optimistic ? (
+            <>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                This is an enquiry only A� no payment has been requested or taken.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmittedName("");
+                  setConfirmationSent(false);
+                }}
+                className="mt-6 inline-flex w-full items-center justify-center rounded-lg border border-border px-4 py-3 text-base font-semibold text-foreground transition-colors hover:border-foreground/30 sm:w-auto sm:py-2.5 sm:text-sm"
+              >
+                Send another enquiry
+              </button>
+            </>
+          ) : null}
+        </div>
+      ) : null}
+
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className={`${submittedName ? "hidden" : ""} rounded-xl border border-border/80 bg-card p-4 text-foreground sm:p-7`}
+      >
       <div className="mb-6">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">
           Sponsorship enquiry
@@ -332,7 +413,7 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-foreground px-5 py-3.5 text-base font-semibold text-background transition-colors hover:bg-foreground/90 disabled:cursor-not-allowed disabled:opacity-60 sm:py-3 sm:text-sm"
         >
           {status === "submitting" ? (
             <>
@@ -352,6 +433,7 @@ export function SponsorshipForm({ budget, onBudgetChange }: SponsorshipFormProps
           No payment details requested · Enquiries answered by email
         </p>
       </div>
-    </form>
+      </form>
+    </div>
   );
 }

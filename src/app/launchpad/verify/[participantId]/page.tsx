@@ -97,6 +97,9 @@ export default async function Page({
                         alt="AIVIZED"
                         width={600}
                         height={200}
+                        sizes="128px"
+                        loading="lazy"
+                        decoding="async"
                         className="h-8 w-auto"
                       />
                     </div>

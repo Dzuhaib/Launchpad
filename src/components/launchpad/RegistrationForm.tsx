@@ -3,9 +3,14 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { AlertCircle, CheckCircle2, Loader2, Plus, ShieldCheck, Upload, User, Users, X } from "lucide-react";
+import { RegistrationFormSkeleton } from "@/components/launchpad/RegistrationFormSkeleton";
 import { RegistrationSuccess } from "@/components/launchpad/RegistrationSuccess";
 import { LEARNING_LEVELS, PRIMARY_SKILLS, REFERRAL_SOURCES, TEAM_LIMITS } from "@/data/launchpadData";
 import type { LaunchpadRegistrationResult } from "@/lib/launchpad/types";
+import {
+  getFirstValidationError,
+  launchpadRegistrationSchema,
+} from "@/lib/launchpad/validation";
 
 const STORAGE_KEY = "avz_launchpad_registration_v1";
 const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
@@ -14,8 +19,40 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const labelClass = "mb-1.5 block text-sm font-medium text-foreground";
 const inputClass =
-  "w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive";
+  "w-full rounded-lg border border-border bg-background px-3.5 py-3 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-foreground/40 focus:ring-2 focus:ring-foreground/10 aria-[invalid=true]:border-destructive sm:py-2.5 sm:text-sm";
 const helperClass = "mt-1.5 text-xs leading-relaxed text-muted-foreground";
+
+const fieldIdMap: Record<string, string> = {
+  teamName: "teamName",
+  teamMembers: "teamMember-0",
+  fullName: "fullName",
+  email: "email",
+  whatsapp: "whatsapp",
+  city: "city",
+  country: "country",
+  institute: "institute",
+  learningLevel: "learningLevel",
+  primarySkill: "primarySkill",
+  githubUrl: "githubUrl",
+  linkedinUrl: "linkedinUrl",
+  portfolioUrl: "portfolioUrl",
+  reason: "reason",
+  startupIdea: "startupIdea",
+  referralSource: "referralSource",
+  profilePhoto: "profilePhoto",
+  rulesAccepted: "rulesAccepted",
+};
+
+function focusField(field?: string) {
+  if (!field || typeof document === "undefined") return;
+  const element =
+    (document.getElementById(fieldIdMap[field] ?? field) as HTMLElement | null) ??
+    (document.querySelector(`[name="${field}"]`) as HTMLElement | null);
+  if (!element) return;
+  element.focus({ preventScroll: true });
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+}
 
 const REGISTRATION_TYPES = [
   { value: "solo", title: "Solo", description: "Just me", icon: User },
@@ -59,6 +96,7 @@ function readStoredRegistration(): LaunchpadRegistrationResult | null {
 }
 
 export function RegistrationForm() {
+  const [hydrated, setHydrated] = useState(false);
   const [registration, setRegistration] = useState<LaunchpadRegistrationResult | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting">("idle");
   const [error, setError] = useState("");
@@ -73,9 +111,11 @@ export function RegistrationForm() {
   const isTeam = registrationType === "team";
 
   useEffect(() => {
-    const stored = readStoredRegistration();
-    if (!stored) return;
-    const timer = window.setTimeout(() => setRegistration(stored), 0);
+    const timer = window.setTimeout(() => {
+      const stored = readStoredRegistration();
+      if (stored) setRegistration(stored);
+      setHydrated(true);
+    }, 0);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -158,6 +198,37 @@ export function RegistrationForm() {
       formData.delete("profilePhoto");
     }
 
+    const clientValidation = launchpadRegistrationSchema.safeParse({
+      registrationType,
+      teamName: isTeam ? String(formData.get("teamName") ?? "") : "",
+      teamMembers: isTeam
+        ? formData.getAll("teamMembers").filter((value): value is string => typeof value === "string")
+        : [],
+      fullName: String(formData.get("fullName") ?? ""),
+      email: String(formData.get("email") ?? ""),
+      whatsapp: String(formData.get("whatsapp") ?? ""),
+      learningLevel: String(formData.get("learningLevel") ?? ""),
+      primarySkill: String(formData.get("primarySkill") ?? ""),
+      institute: String(formData.get("institute") ?? ""),
+      city: String(formData.get("city") ?? ""),
+      country: String(formData.get("country") ?? ""),
+      reason: String(formData.get("reason") ?? ""),
+      githubUrl: String(formData.get("githubUrl") ?? ""),
+      linkedinUrl: String(formData.get("linkedinUrl") ?? ""),
+      portfolioUrl: String(formData.get("portfolioUrl") ?? ""),
+      startupIdea: String(formData.get("startupIdea") ?? ""),
+      referralSource: String(formData.get("referralSource") ?? ""),
+      rulesAccepted: ["on", "true", "1"].includes(String(formData.get("rulesAccepted") ?? "").toLowerCase()),
+    });
+
+    if (!clientValidation.success) {
+      const { error: validationError, field } = getFirstValidationError(clientValidation.error);
+      setError(validationError);
+      setErrorField(field);
+      focusField(field);
+      return;
+    }
+
     setStatus("submitting");
 
     try {
@@ -178,6 +249,7 @@ export function RegistrationForm() {
         setError(message);
         setErrorField(result.field);
         if (result.field === "profilePhoto") setPhotoError(message);
+        else focusField(result.field);
         resetTurnstile();
         setStatus("idle");
         return;
@@ -226,6 +298,10 @@ export function RegistrationForm() {
     setStatus("idle");
   };
 
+  if (!hydrated) {
+    return <RegistrationFormSkeleton />;
+  }
+
   if (registration) {
     return <RegistrationSuccess data={registration} onReset={handleReset} />;
   }
@@ -233,7 +309,8 @@ export function RegistrationForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-border/80 bg-card p-5 text-foreground sm:p-7"
+      noValidate
+      className="rounded-xl border border-border/80 bg-card p-4 text-foreground sm:p-7"
     >
       <div className="mb-6">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-primary">Free registration</p>
@@ -261,7 +338,7 @@ export function RegistrationForm() {
           <legend className="mb-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-foreground/60">
             Registering as
           </legend>
-          <div className="grid grid-cols-2 gap-2 rounded-lg border border-border/80 p-1">
+          <div className="grid grid-cols-1 gap-2 rounded-lg border border-border/80 p-1 min-[420px]:grid-cols-2">
             {REGISTRATION_TYPES.map((option) => {
               const Icon = option.icon;
               const active = registrationType === option.value;
@@ -380,7 +457,7 @@ export function RegistrationForm() {
                         type="button"
                         onClick={() => removeTeamMember(index)}
                         aria-label={`Remove teammate ${index + 1}`}
-                        className="mt-0.5 flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive"
+                        className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:border-destructive/40 hover:text-destructive sm:h-[42px] sm:w-[42px]"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -424,6 +501,7 @@ export function RegistrationForm() {
                 maxLength={70}
                 autoComplete="name"
                 placeholder="Ayesha Khan"
+                aria-invalid={errorField === "fullName" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -439,6 +517,7 @@ export function RegistrationForm() {
                 maxLength={200}
                 autoComplete="email"
                 placeholder="you@example.com"
+                aria-invalid={errorField === "email" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -455,6 +534,7 @@ export function RegistrationForm() {
                 maxLength={20}
                 autoComplete="tel"
                 placeholder="+92 300 1234567"
+                aria-invalid={errorField === "whatsapp" ? true : undefined}
                 className={inputClass}
               />
               <p className={helperClass}>Include your country code.</p>
@@ -472,6 +552,7 @@ export function RegistrationForm() {
                 maxLength={80}
                 autoComplete="address-level2"
                 placeholder="Karachi"
+                aria-invalid={errorField === "city" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -488,6 +569,7 @@ export function RegistrationForm() {
                 maxLength={80}
                 autoComplete="country-name"
                 placeholder="Pakistan"
+                aria-invalid={errorField === "country" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -503,6 +585,7 @@ export function RegistrationForm() {
                 minLength={2}
                 maxLength={100}
                 placeholder="University, GIAIC, online course..."
+                aria-invalid={errorField === "institute" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -515,6 +598,7 @@ export function RegistrationForm() {
                 name="learningLevel"
                 required
                 defaultValue=""
+                aria-invalid={errorField === "learningLevel" ? true : undefined}
                 className={inputClass}
               >
                 <option value="" disabled>
@@ -536,6 +620,7 @@ export function RegistrationForm() {
                 name="primarySkill"
                 required
                 defaultValue=""
+                aria-invalid={errorField === "primarySkill" ? true : undefined}
                 className={inputClass}
               >
                 <option value="" disabled>
@@ -566,6 +651,7 @@ export function RegistrationForm() {
                 type="url"
                 maxLength={300}
                 placeholder="https://github.com/you"
+                aria-invalid={errorField === "githubUrl" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -579,6 +665,7 @@ export function RegistrationForm() {
                 type="url"
                 maxLength={300}
                 placeholder="https://linkedin.com/in/you"
+                aria-invalid={errorField === "linkedinUrl" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -592,6 +679,7 @@ export function RegistrationForm() {
                 type="url"
                 maxLength={300}
                 placeholder="https://yourwork.com"
+                aria-invalid={errorField === "portfolioUrl" ? true : undefined}
                 className={inputClass}
               />
             </div>
@@ -630,6 +718,7 @@ export function RegistrationForm() {
                 maxLength={600}
                 rows={3}
                 placeholder="No idea yet? That is fine — tell us about a problem you would like to explore."
+                aria-invalid={errorField === "startupIdea" ? true : undefined}
                 className={`${inputClass} min-h-[88px] resize-y`}
               />
             </div>
@@ -640,9 +729,10 @@ export function RegistrationForm() {
                 </label>
                 <select
                   id="referralSource"
-                  name="referralSource"
-                  defaultValue=""
-                  className={inputClass}
+                name="referralSource"
+                defaultValue=""
+                aria-invalid={errorField === "referralSource" ? true : undefined}
+                className={inputClass}
                 >
                   <option value="">Select one</option>
                   {REFERRAL_SOURCES.map((source) => (
@@ -661,7 +751,7 @@ export function RegistrationForm() {
                   <div className="min-w-0 flex-1">
                     <label
                       htmlFor="profilePhoto"
-                      className="flex cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border bg-background px-3.5 py-2.5 text-sm text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
+                      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border bg-background px-3.5 py-3 text-base text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground sm:py-2.5 sm:text-sm"
                     >
                       <Upload className="h-4 w-4 shrink-0 text-primary" />
                       <span className="truncate">{photoName || "Choose a photo"}</span>
@@ -689,6 +779,8 @@ export function RegistrationForm() {
                         width={72}
                         height={88}
                         unoptimized
+                        loading="lazy"
+                        decoding="async"
                         className="h-[88px] w-[72px] rounded-lg border border-border object-cover"
                       />
                       <button
@@ -718,6 +810,8 @@ export function RegistrationForm() {
               name="rulesAccepted"
               type="checkbox"
               required
+              aria-invalid={errorField === "rulesAccepted" ? true : undefined}
+              aria-describedby={errorField === "rulesAccepted" ? "launchpad-registration-error" : undefined}
               className="mt-1 h-4 w-4 shrink-0 rounded border-border accent-[hsl(var(--primary))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             />
             <label htmlFor="rulesAccepted" className="text-sm leading-relaxed text-muted-foreground">
@@ -757,7 +851,7 @@ export function RegistrationForm() {
           />
         </div>
 
-        <button type="submit" disabled={status === "submitting"} className="btn-primary w-full px-5 py-3.5 text-sm">
+        <button type="submit" disabled={status === "submitting"} className="btn-primary w-full px-5 py-3.5 text-base sm:text-sm">
           {status === "submitting" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
