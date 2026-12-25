@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
             <h1 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.03em] text-foreground md:text-4xl">
               Launchpad Privacy Policy
             </h1>
-            <p className="mt-4 text-sm text-muted-foreground">Last updated: 25 December 2026</p>
+            <p className="mt-4 text-sm text-muted-foreground">Last updated: 26 December 2026</p>
             <p className="mt-6 text-base leading-relaxed text-muted-foreground">
               This policy explains how the AIVIZED AI Launchpad 2027 team handles personal information
               submitted through the Launchpad website, registration form, and sponsorship enquiry form. It
@@ -160,6 +160,11 @@ const PrivacyPolicy = () => {
                   Launchpad website and serverless functions.
                 </li>
                 <li>
+                  <strong className="text-foreground">Database storage:</strong> If Neon is configured, it
+                  stores registration and sponsorship enquiry records so the Launchpad team can review and
+                  administer submissions through a password-protected dashboard.
+                </li>
+                <li>
                   <strong className="text-foreground">Email delivery:</strong> Resend sends participant
                   confirmation emails, admin registration notifications, and sponsorship emails. Your
                   registration details and card attachments are delivered to the Launchpad team inbox.
@@ -250,6 +255,8 @@ const PrivacyPolicy = () => {
               <p className={textClass}>
                 The Launchpad website does not use advertising or analytics cookies. If Cloudflare
                 Turnstile is enabled, it may set necessary security cookies to verify form submissions.
+                The admin dashboard uses one strictly necessary signed session cookie, only for authorised
+                team members, to keep them signed in for up to 12 hours.
               </p>
               <p className={textClass}>
                 We use browser session storage to remember your registration confirmation and participant

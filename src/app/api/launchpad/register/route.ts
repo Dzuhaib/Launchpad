@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
 import { LAUNCHPAD } from "@/data/launchpadData";
+import { saveRegistration } from "@/lib/avz/queries";
 import { getClientIp, stripControlChars } from "@/lib/http";
 import { releaseParticipantSeats, reserveParticipantSeats } from "@/lib/launchpad/capacity";
 import { generateParticipantCard } from "@/lib/launchpad/card";
@@ -249,6 +250,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    let profilePhotoData = "";
+    if (photoBuffer) {
+      try {
+        const thumbnail = await sharp(photoBuffer)
+          .rotate()
+          .resize(360, 360, { fit: "inside", withoutEnlargement: true })
+          .jpeg({ quality: 75 })
+          .toBuffer();
+        if (thumbnail.length <= 250 * 1024) {
+          profilePhotoData = `data:image/jpeg;base64,${thumbnail.toString("base64")}`;
+        }
+      } catch (error) {
+        console.error("Launchpad profile photo thumbnail failed:", error instanceof Error ? error.message : error);
+      }
+    }
+
     const emailInput: LaunchpadEmailInput = {
       registration: {
         ...registration,
@@ -278,6 +295,19 @@ export async function POST(req: NextRequest) {
         adminError: adminEmail.error,
       });
     }
+
+    await saveRegistration({
+      registration,
+      participantId,
+      verificationUrl,
+      registeredAt,
+      profilePhotoUploaded: Boolean(profilePhoto),
+      profilePhotoData,
+      emailStatus: {
+        participant: participantEmail.ok,
+        admin: adminEmail.ok,
+      },
+    });
 
     return NextResponse.json(
       {

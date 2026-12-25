@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { saveSponsorEnquiry } from "@/lib/avz/queries";
 import { getClientIp, stripControlChars } from "@/lib/http";
 import {
   isSameOrigin,
@@ -96,7 +97,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const { admin, sponsor } = await sendSponsorEnquiryEmails(parsed.data);
+    const receivedAt = new Date();
+    const { admin, sponsor } = await sendSponsorEnquiryEmails(parsed.data, receivedAt);
 
     if (!admin.ok) {
       console.error("Sponsorship email status:", {
@@ -118,6 +120,8 @@ export async function POST(req: NextRequest) {
     if (!sponsor.ok) {
       console.error("Sponsorship confirmation email failed:", sponsor.error);
     }
+
+    await saveSponsorEnquiry(parsed.data, sponsor.ok, receivedAt);
 
     return NextResponse.json({ ok: true, sponsorConfirmation: sponsor.ok }, { headers: noStore });
   } catch (error) {
