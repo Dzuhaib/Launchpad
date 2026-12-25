@@ -14,23 +14,31 @@ const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const stats = [
   { label: "Starting at", value: "PKR 10,000" },
+  { label: "Audience", value: `${LAUNCHPAD.maxParticipants} members` },
   { label: "Program", value: "2 weeks" },
-  { label: "Cost to join", value: "Free" },
   { label: "Reply time", value: "2 business days" },
 ];
 
 const valuePoints = [
   {
-    title: "Free access",
-    description: "Keep the program open to every builder.",
+    title: `Reach ${LAUNCHPAD.maxParticipants} interested builders`,
+    description:
+      "Your business is displayed to students, developers, and early founders who are actively learning, building, and validating AI products. It is a focused audience of future customers, users, and partners.",
   },
   {
-    title: "Real products",
-    description: "Participants build and validate working AI products.",
+    title: "Visibility across the program",
+    description:
+      "Community puts your logo on the Launchpad website, in a dedicated social post about your sponsorship, and during Google Meet sessions.",
   },
   {
-    title: "Flexible support",
-    description: "Cash, tools, mentorship, or distribution.",
+    title: "Stay top of mind with Growth",
+    description:
+      "Growth adds your logo to participant cards and certificates, so your brand stays with builders as they share their achievement.",
+  },
+  {
+    title: "Back the next AI products",
+    description:
+      "Your support keeps the program free for emerging talent and shows your business stands behind the people building tomorrow's products.",
   },
 ];
 
@@ -63,7 +71,9 @@ const SponsorPage = () => {
                 Put your brand behind the next AI products.
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                A free two-week program for students and developers. Sponsorship starts from PKR 10,000.
+                A free two-week program for {LAUNCHPAD.maxParticipants} motivated students and developers. Sponsor
+                the Launchpad to put your business in front of this focused, high-interest audience. Sponsorship
+                starts from PKR 10,000.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <a
@@ -95,15 +105,30 @@ const SponsorPage = () => {
           </div>
         </section>
 
-        <section className="border-b border-border/70 py-12 md:py-16">
+        <section className="border-b border-border/70 py-14 md:py-20">
           <div className="container-narrow">
-            <h2 className="sr-only">Why sponsor the Launchpad</h2>
-            <div className="grid gap-8 sm:grid-cols-3">
-              {valuePoints.map((point) => (
-                <div key={point.title}>
-                  <h3 className="font-sans text-base font-semibold text-foreground">{point.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{point.description}</p>
-                </div>
+            <div className="max-w-3xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Why sponsor</p>
+              <h2 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.03em] text-foreground md:text-4xl">
+                Put your business in front of builders who are paying attention.
+              </h2>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
+                The Launchpad is limited to {LAUNCHPAD.maxParticipants} members who are actively learning,
+                building, and sharing AI products. Your sponsorship displays your business to this highly
+                interested group of future customers, users, and partners.
+              </p>
+            </div>
+            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {valuePoints.map((point, index) => (
+                <article key={point.title} className="border-t border-border/70 pt-5">
+                  <span className="font-mono text-xs font-semibold text-primary">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-2 font-sans text-lg font-semibold tracking-[-0.01em] text-foreground">
+                    {point.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{point.description}</p>
+                </article>
               ))}
             </div>
           </div>
@@ -117,7 +142,8 @@ const SponsorPage = () => {
                 Simple plans, starting at PKR 10,000.
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                Pick a tier or tell us what works for you. Every plan supports the same free program.
+                Pick a tier or tell us what works for you. Every plan supports the same free program and puts
+                your business in front of {LAUNCHPAD.maxParticipants} interested builders.
               </p>
             </div>
 

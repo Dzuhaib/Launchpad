@@ -109,6 +109,8 @@ const LaunchpadPage = () => {
                 <span>Fully Online</span>
                 <span aria-hidden="true" className="text-primary/45">•</span>
                 <span>Built for Emerging Talent</span>
+                <span aria-hidden="true" className="text-primary/45">•</span>
+                <span>Only {LAUNCHPAD.maxParticipants} Members</span>
               </p>
             </div>
           </div>
@@ -505,8 +507,13 @@ const LaunchpadPage = () => {
                   Register for free.
                 </h2>
                 <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  Register solo or as a team of {TEAM_LIMITS.minSize}–{TEAM_LIMITS.maxSize}. Your participant card
+                  Register solo or as a team of {TEAM_LIMITS.minSize}�?"{TEAM_LIMITS.maxSize}. Your participant card
                   is generated instantly and emailed with a verified link.
+                </p>
+
+                <p className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary/25 bg-background px-3.5 py-2 text-sm font-semibold text-primary">
+                  <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Only {LAUNCHPAD.maxParticipants} members accepted for this cohort.
                 </p>
 
                 <ul className="mt-6 space-y-2.5">
@@ -600,7 +607,8 @@ const LaunchpadPage = () => {
                     Want to help more builders launch?
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-[#C7D4CE] md:text-base">
-                    Sponsorship starts from PKR 10,000 and helps keep the program free for every participant.
+                    Sponsorship starts from PKR 10,000 and puts your business in front of {LAUNCHPAD.maxParticipants}{" "}
+                    motivated builders while keeping the program free.
                   </p>
                 </div>
                 <div className="shrink-0">

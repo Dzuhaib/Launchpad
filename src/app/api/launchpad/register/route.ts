@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
 import { LAUNCHPAD } from "@/data/launchpadData";
 import { getClientIp, stripControlChars } from "@/lib/http";
+import { releaseParticipantSeats, reserveParticipantSeats } from "@/lib/launchpad/capacity";
 import { generateParticipantCard } from "@/lib/launchpad/card";
 import {
   sendAdminRegistrationEmail,
@@ -50,6 +51,7 @@ function rawField(formData: FormData, key: string) {
 
 export async function POST(req: NextRequest) {
   let claimedEmail: string | null = null;
+  let reservedSeats = 0;
   try {
     if (!isSameOrigin(req)) {
       return NextResponse.json({ ok: false, error: "Invalid request origin." }, { status: 403, headers: noStore });
@@ -192,9 +194,23 @@ export async function POST(req: NextRequest) {
     }
     claimedEmail = registration.email;
 
-    const participantId = createParticipantId();
     const isTeam = registration.registrationType === "team";
     const teamSize = isTeam ? registration.teamMembers.length + 1 : 1;
+    const seats = await reserveParticipantSeats(teamSize);
+    if (!seats.reserved) {
+      await releaseRecentEmail(registration.email);
+      claimedEmail = null;
+      return NextResponse.json(
+        {
+          ok: false,
+          error: `All ${LAUNCHPAD.maxParticipants} Launchpad spots are currently filled. Please email ${LAUNCHPAD.adminEmail} to join the waitlist.`,
+        },
+        { status: 409, headers: noStore },
+      );
+    }
+    reservedSeats = teamSize;
+
+    const participantId = createParticipantId();
     const token = signLaunchpadToken({
       sub: participantId,
       name: registration.fullName,
@@ -220,7 +236,9 @@ export async function POST(req: NextRequest) {
       });
     } catch (error) {
       await releaseRecentEmail(registration.email);
+      await releaseParticipantSeats(teamSize);
       claimedEmail = null;
+      reservedSeats = 0;
       console.error("Launchpad card generation failed:", error instanceof Error ? error.message : error);
       return NextResponse.json(
         { ok: false, error: "We could not create your participant card. Please try again." },
@@ -285,6 +303,7 @@ export async function POST(req: NextRequest) {
     );
   } catch (error) {
     if (claimedEmail) await releaseRecentEmail(claimedEmail);
+    if (reservedSeats > 0) await releaseParticipantSeats(reservedSeats);
     console.error("Launchpad registration error:", error instanceof Error ? error.message : error);
     return NextResponse.json(
       { ok: false, error: "Something went wrong. Please try again or email aivized.com@gmail.com." },

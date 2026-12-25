@@ -5,13 +5,13 @@ import { SPONSORSHIP_TIERS } from "@/lib/launchpad/sponsorship";
 
 const TITLE = "AIVIZED AI Launchpad 2027 | From Learning AI to Building Real Businesses";
 const DESCRIPTION =
-  "Join AIVIZED AI Launchpad 2027, a free two-week program for students and developers. Learn product thinking, build AI prototypes, validate with real users, and earn a downloadable digital participant card.";
+  "Join AIVIZED AI Launchpad 2027, a free two-week program for students and developers. Limited to 200 members. Learn product thinking, build AI prototypes, validate with real users, and earn a downloadable digital participant card.";
 const SPONSOR_TITLE = "Sponsor AI Launchpad 2027 | AIVIZED";
 const SPONSOR_DESCRIPTION =
-  "Sponsor AIVIZED AI Launchpad 2027. Plans start from PKR 10,000 and help students and developers build, validate, and launch real AI products.";
-const PRIVACY_TITLE = "Privacy Policy | AIVIZED AI Launchpad 2027";
+  "Sponsor AIVIZED AI Launchpad 2027 and put your business in front of 200 motivated builders. Plans start from PKR 10,000 and keep the program free.";
+const PRIVACY_TITLE = "Launchpad Privacy Policy | AIVIZED AI Launchpad 2027";
 const PRIVACY_DESCRIPTION =
-  "Read the AIVIZED privacy policy covering Launchpad registration data, how it is used, and your privacy rights.";
+  "Read how AIVIZED AI Launchpad 2027 collects, uses, and protects participant registration and sponsorship information.";
 
 export function getLaunchpadMetadata(): Metadata {
   const siteUrl = getLaunchpadSiteUrl();
@@ -87,10 +87,10 @@ export function getPrivacyMetadata(): Metadata {
       siteName: "AIVIZED",
       images: [
         {
-          url: `${siteUrl}/og-image.png`,
+          url: `${siteUrl}/launchpad-og.png`,
           width: 1200,
           height: 630,
-          alt: "AIVIZED — AI Systems, Automation & Digital Growth",
+          alt: "AIVIZED AI Launchpad 2027 privacy policy",
         },
       ],
     },
@@ -98,7 +98,7 @@ export function getPrivacyMetadata(): Metadata {
       card: "summary_large_image",
       title: PRIVACY_TITLE,
       description: PRIVACY_DESCRIPTION,
-      images: [`${siteUrl}/og-image.png`],
+      images: [`${siteUrl}/launchpad-og.png`],
     },
   };
 }

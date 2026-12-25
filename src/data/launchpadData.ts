@@ -7,6 +7,7 @@ export const LAUNCHPAD = {
   url: "https://launchpad.aivized.com",
   adminEmail: "aivized.com@gmail.com",
   participantPrefix: "AVZ-LP27",
+  maxParticipants: 200,
 } as const;
 
 export const LEARNING_LEVELS = [
@@ -204,6 +205,10 @@ export const FAQS = [
   {
     question: "Is the AI Launchpad free?",
     answer: "Yes. It is a free community initiative with no registration fee and no payment card details.",
+  },
+  {
+    question: "Is there a participant limit?",
+    answer: `Yes. The ${LAUNCHPAD.year} Launchpad is limited to ${LAUNCHPAD.maxParticipants} members so every participant gets a focused experience. Team seats count toward the limit, and registration closes once all spots are filled.`,
   },
   {
     question: "Who can join?",

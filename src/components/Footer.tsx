@@ -24,10 +24,7 @@ const footerColumns = [
   },
   {
     title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "/privacy-policy" },
-      { label: "Full AIVIZED Policies", href: "https://www.aivized.com/privacy-policy" },
-    ],
+    links: [{ label: "Launchpad Privacy Policy", href: "/privacy-policy" }],
   },
 ];
 
