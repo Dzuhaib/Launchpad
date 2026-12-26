@@ -20,6 +20,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import GhostFibers from "@/components/GhostFibers";
+import { ParticipantCardPreview } from "@/components/launchpad/ParticipantCardPreview";
 import { RegistrationForm } from "@/components/launchpad/RegistrationForm";
 import {
   AUDIENCES,
@@ -118,42 +119,55 @@ const LaunchpadPage = () => {
             aria-hidden="true"
           />
           <div className="container-narrow relative z-10">
-            <div className="max-w-4xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#E9B79C]/25 bg-[#E9B79C]/10 px-3.5 py-1.5 font-sans text-sm font-semibold text-[#F2B18F] backdrop-blur-sm md:text-base">
-                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-                Build AI skills into real-world products.
-              </p>
-              <h1 className="mt-5 font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#F8F3EA] sm:text-5xl lg:text-6xl">
-                AIVIZED AI LAUNCHPAD <span className="text-[#E9A27F]">{LAUNCHPAD.year}</span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D6C8B8] md:text-lg">
-                A free online initiative for emerging developers to build, collaborate, and turn ideas into
-                opportunities.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  href="#register"
-                  className="inline-flex items-center gap-2 rounded-lg bg-[#F8F3EA] px-5 py-3 text-sm font-semibold text-[#0D231D] transition-colors hover:bg-white"
-                >
-                  Join the Launchpad
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/sponsor"
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-[#F8F3EA] backdrop-blur-sm transition-colors hover:border-[#E9B79C]/60 hover:bg-white/10"
-                >
-                  Become a Sponsor
-                </Link>
+            <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:gap-12 xl:gap-16">
+              <div className="max-w-2xl lg:max-w-xl xl:max-w-2xl">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#E9B79C]/25 bg-[#E9B79C]/10 px-3.5 py-1.5 font-sans text-sm font-semibold text-[#F2B18F] backdrop-blur-sm md:text-base">
+                  <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  Build AI skills into real-world products.
+                </p>
+                <h1 className="mt-5 font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#F8F3EA] sm:text-5xl lg:text-6xl">
+                  AIVIZED AI LAUNCHPAD <span className="text-[#E9A27F]">{LAUNCHPAD.year}</span>
+                </h1>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D6C8B8] md:text-lg">
+                  A free online initiative for emerging developers to build, collaborate, and turn ideas into
+                  opportunities.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="#register"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#F8F3EA] px-5 py-3 text-sm font-semibold text-[#0D231D] transition-colors hover:bg-white"
+                  >
+                    Join the Launchpad
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/sponsor"
+                    className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-[#F8F3EA] backdrop-blur-sm transition-colors hover:border-[#E9B79C]/60 hover:bg-white/10"
+                  >
+                    Become a Sponsor
+                  </Link>
+                </div>
+                <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-[#E9B79C]">
+                  <span>Free to Join</span>
+                  <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
+                  <span>Fully Online</span>
+                  <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
+                  <span>Built for Emerging Talent</span>
+                  <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
+                  <span>Only {LAUNCHPAD.maxParticipants} Members</span>
+                </p>
               </div>
-              <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-[#E9B79C]">
-                <span>Free to Join</span>
-                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
-                <span>Fully Online</span>
-                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
-                <span>Built for Emerging Talent</span>
-                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
-                <span>Only {LAUNCHPAD.maxParticipants} Members</span>
-              </p>
+              <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[310px] lg:mx-0 lg:max-w-none">
+                <div
+                  className="pointer-events-none absolute -inset-8 rounded-full bg-[#E08A63]/20 blur-3xl"
+                  aria-hidden="true"
+                />
+                <div className="relative motion-safe:animate-[card-float_7s_ease-in-out_infinite]">
+                  <div className="rotate-[3.5deg] transition-transform duration-500 ease-out hover:rotate-[1deg] motion-reduce:transition-none">
+                    <ParticipantCardPreview />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
