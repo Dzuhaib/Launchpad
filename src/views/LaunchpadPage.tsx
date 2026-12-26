@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import GhostFibers from "@/components/GhostFibers";
 import { RegistrationForm } from "@/components/launchpad/RegistrationForm";
 import {
   AUDIENCES,
@@ -76,41 +77,81 @@ const LaunchpadPage = () => {
         ) : null}
 
         {/* Hero */}
-        <section className="border-b border-border/70 bg-background pt-32 pb-16 md:pt-40 md:pb-24">
-          <div className="container-narrow">
-            <div className="max-w-5xl">
-              <p className="font-sans text-base font-semibold text-primary md:text-lg">
+        <section className="relative isolate flex min-h-[600px] items-center overflow-hidden border-b border-white/10 bg-[#0D231D] pt-28 pb-16 text-[#F8F3EA] md:min-h-[720px] md:pt-32 md:pb-24">
+          <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
+            <GhostFibers
+              className="h-full w-full"
+              glowColor="#E08A63"
+              secondaryColor="#5A9E88"
+              lineColor="#F8E9D8"
+              gradient="along"
+              speed={0.35}
+              scale={1.05}
+              rotation={16}
+              rollSpeed={0.12}
+              layers={3}
+              waves={0.95}
+              twist={1.15}
+              threads={72}
+              volume={0.7}
+              spread={1}
+              density={0.95}
+              thickness={0.9}
+              flow={0.3}
+              tips={0.15}
+              foldGlow={1.1}
+              perspective={0.65}
+              depthOfField={1}
+              focusDepth={0.05}
+              particles={0.35}
+              sparkle={0.45}
+              glow={0.9}
+              brightness={1.05}
+              vignette={0.35}
+              grain={0.04}
+              mouseStrength={0.8}
+              dpr={1.75}
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#0D231D]/85 via-[#0D231D]/65 to-[#0D231D]/85 md:bg-gradient-to-r md:from-[#0D231D] md:via-[#0D231D]/75 md:to-transparent"
+            aria-hidden="true"
+          />
+          <div className="container-narrow relative z-10">
+            <div className="max-w-4xl">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#E9B79C]/25 bg-[#E9B79C]/10 px-3.5 py-1.5 font-sans text-sm font-semibold text-[#F2B18F] backdrop-blur-sm md:text-base">
+                <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Build AI skills into real-world products.
               </p>
-              <h1 className="mt-4 font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl">
-                AIVIZED AI LAUNCHPAD {LAUNCHPAD.year}
+              <h1 className="mt-5 font-sans text-4xl font-semibold leading-[1.02] tracking-[-0.04em] text-[#F8F3EA] sm:text-5xl lg:text-6xl">
+                AIVIZED AI LAUNCHPAD <span className="text-[#E9A27F]">{LAUNCHPAD.year}</span>
               </h1>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#D6C8B8] md:text-lg">
                 A free online initiative for emerging developers to build, collaborate, and turn ideas into
                 opportunities.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="#register"
-                  className="inline-flex items-center gap-2 rounded-lg bg-foreground px-5 py-3 text-sm font-semibold text-background transition-colors hover:bg-foreground/90"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#F8F3EA] px-5 py-3 text-sm font-semibold text-[#0D231D] transition-colors hover:bg-white"
                 >
                   Join the Launchpad
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <Link
                   href="/sponsor"
-                  className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-[#F8F3EA] backdrop-blur-sm transition-colors hover:border-[#E9B79C]/60 hover:bg-white/10"
                 >
                   Become a Sponsor
                 </Link>
               </div>
-              <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-primary">
+              <p className="mt-7 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-bold text-[#E9B79C]">
                 <span>Free to Join</span>
-                <span aria-hidden="true" className="text-primary/45">•</span>
+                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
                 <span>Fully Online</span>
-                <span aria-hidden="true" className="text-primary/45">•</span>
+                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
                 <span>Built for Emerging Talent</span>
-                <span aria-hidden="true" className="text-primary/45">•</span>
+                <span aria-hidden="true" className="text-[#E9B79C]/40">•</span>
                 <span>Only {LAUNCHPAD.maxParticipants} Members</span>
               </p>
             </div>
