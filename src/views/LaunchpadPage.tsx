@@ -120,7 +120,7 @@ const LaunchpadPage = () => {
           />
           <div className="container-narrow relative z-10">
             <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)] lg:gap-12 xl:gap-16">
-              <div className="max-w-2xl lg:max-w-xl xl:max-w-2xl">
+              <div className="order-2 max-w-2xl lg:order-1 lg:max-w-xl xl:max-w-2xl">
                 <p className="inline-flex items-center gap-2 rounded-full border border-[#E9B79C]/25 bg-[#E9B79C]/10 px-3.5 py-1.5 font-sans text-sm font-semibold text-[#F2B18F] backdrop-blur-sm md:text-base">
                   <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Build AI skills into real-world products.
@@ -157,7 +157,7 @@ const LaunchpadPage = () => {
                   <span>Only {LAUNCHPAD.maxParticipants} Members</span>
                 </p>
               </div>
-              <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[310px] lg:mx-0 lg:max-w-none">
+              <div className="relative order-1 mx-auto w-full max-w-[270px] sm:max-w-[310px] lg:order-2 lg:mx-0 lg:max-w-none">
                 <div
                   className="pointer-events-none absolute -inset-8 rounded-full bg-[#E08A63]/20 blur-3xl"
                   aria-hidden="true"
